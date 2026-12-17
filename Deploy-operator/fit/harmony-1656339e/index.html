@@ -36,7 +36,7 @@ h2{font-size:1.25rem;font-weight:600;margin-bottom:.25rem}
 .more:hover{color:var(--blue);text-decoration:underline}
 .entry{display:grid;grid-template-columns:48px 1fr;gap:.9rem;padding:1rem 0;border-top:1px solid var(--line)}
 .entry:first-of-type{border-top:0}
-.ico{width:48px;height:48px;border-radius:6px;background:var(--blue-l);display:grid;place-items:center;color:var(--blue)}
+.ico{width:48px;height:48px;border-radius:10px;background:color-mix(in srgb,var(--ic) 14%,#fff);display:grid;place-items:center;color:var(--ic);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ic) 25%,#fff)}
 .ico svg{width:24px;height:24px}
 .et{font-weight:600;font-size:.98rem}
 .es{font-size:.88rem;color:var(--muted);margin-bottom:.35rem}
@@ -82,6 +82,21 @@ details.proof li{margin-bottom:.4rem}
 .arr:hover{background:var(--blue-l)}.arr:disabled{opacity:.3;cursor:default;background:#fff}
 @media(max-width:900px){.pcard{flex-basis:88%}.seg b{font-size:.78rem}}
 @media print{.track{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.pcard{opacity:1}.pnav{display:none}}
+.gap{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;align-items:start;margin-bottom:1rem}
+details.gp2{border:1px solid var(--line);border-top:4px solid var(--ic);border-radius:10px;background:#fff}
+details.gp2>summary{list-style:none;cursor:pointer;padding:1rem 1rem .9rem;display:flex;flex-direction:column;gap:.35rem}
+details.gp2>summary::-webkit-details-marker{display:none}
+.gi{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;color:var(--ic);background:color-mix(in srgb,var(--ic) 14%,#fff)}.gi svg{width:20px;height:20px}
+details.gp2 b{font-size:1rem;font-weight:600;color:var(--ic)}
+.gl{font-size:.86rem;color:var(--muted)}
+.gm{font-size:.8rem;font-weight:600;color:var(--ic);margin-top:.2rem}.gm::after{content:" +"}
+details.gp2[open] .gm::after{content:" –"}
+details.gp2 ul{padding:0 1rem 1rem 2.1rem;font-size:.88rem;display:grid;gap:.4rem}
+@media(max-width:900px){.gap{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.kpi{border-radius:8px;padding:.6rem .7rem;background:color-mix(in srgb,var(--ic) 10%,#fff);border-left:3px solid var(--ic)}
+.kpi b{display:block;font-size:1.25rem;font-weight:700;color:var(--ic);line-height:1.1}.kpi span{font-size:.72rem;color:var(--muted);line-height:1.3;display:block;margin-top:.15rem}
+.chip.sc{border-color:color-mix(in srgb,var(--ic) 35%,#fff);background:color-mix(in srgb,var(--ic) 8%,#fff);color:color-mix(in srgb,var(--ic) 80%,#000)}
 .post{border-top:1px solid var(--line);padding:1rem 0}
 .post:first-of-type{border-top:0;padding-top:.25rem}
 .ph{display:flex;gap:.7rem;align-items:center;margin-bottom:.6rem}
@@ -101,7 +116,7 @@ aside h3{font-size:1rem;font-weight:600;margin-bottom:.6rem}
 .tl{list-style:none;position:relative;padding-left:1.1rem}
 .tl::before{content:"";position:absolute;left:4px;top:.45rem;bottom:.45rem;width:1px;background:var(--line)}
 .tl li{position:relative;margin-bottom:.7rem;font-size:.85rem}
-.tl li::before{content:"";position:absolute;left:-1.1rem;top:.4rem;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.tl li::before{content:"";position:absolute;left:-1.1rem;top:.4rem;width:9px;height:9px;border-radius:50%;background:var(--ic,var(--blue));box-shadow:0 0 0 3px color-mix(in srgb,var(--ic,var(--blue)) 20%,#fff)}
 .tl b{display:block;font-weight:600}.tl span{color:var(--muted);font-size:.78rem}
 .sk{display:flex;flex-wrap:wrap;gap:.4rem}
 .foot{font-size:.78rem;color:var(--muted);text-align:center;padding:1rem .5rem 2.5rem}
@@ -109,7 +124,7 @@ aside h3{font-size:1rem;font-weight:600;margin-bottom:.6rem}
 @media print{body{background:#fff}.top,.btns,.more,details.fit>summary{display:none}.clamp{display:block}.card{box-shadow:0 0 0 1px #ddd;break-inside:avoid}.grid{grid-template-columns:1fr 240px}}
 </style></head>
 <body>
-<div class="top"><div class="in"><b>Simon Huber · for Harmony Intelligence</b><nav><a href="#about">About</a><a href="#fit">Fit map</a><a href="#featured">Featured</a><a href="#plan">First 90 days</a></nav></div></div>
+<div class="top"><div class="in"><b>Simon Huber · for Harmony Intelligence</b><nav><a href="#about">About</a><a href="#fit">Fit map</a><a href="#featured">Featured</a><a href="#plan">Where I’m new</a></nav></div></div>
 <div class="grid"><main>
 <div class="card"><div class="cover"></div><div class="prof">
 <img class="ava" src="portrait.jpg" alt="Portrait of Simon Huber">
@@ -125,49 +140,49 @@ aside h3{font-size:1rem;font-weight:600;margin-bottom:.6rem}
 <p class="sub" style="margin:.8rem 0 0">This page is how I’d do the Founding BizOps &amp; GTM role. My CV covers where I’ve been.</p></div>
 
 <div class="card pad" id="fit"><h2>Fit map</h2><p class="sub">The seven things the role asks for, and how I’d take each on. Tap a tile for the detail. Each one opens further into proof from my CV.</p>
-<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 16V9m4 7V5m4 11v-5m4 5V7"/></svg></div><div>
+<div class="entry"><div class="ico" style="--ic:#0A66C2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 16V9m4 7V5m4 11v-5m4 5V7"/></svg></div><div>
 <p class="et">Finance and admin</p><p class="es">Books, reporting and contracts that run without the founders.</p>
 <details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
 <div><p class="lab">What you need</p><p>Monthly financial reporting, invoicing and vendor contracts handled at the level of detail investors and auditors expect, so the founders only see the decisions.</p></div><div><p class="lab">What I’ve done</p><p>That level of detail is what I had to deliver as an investor in every due diligence across 10+ deals: financials, models and board reporting, checked line by line. I know what a founder and an investor need from a monthly update, and what gets missed.</p></div><div><p class="lab">How I’d do it here</p><p>Close the month with your bookkeeper by the 5th business day, send the founders one page on cash, burn, runway and billings, keep every vendor contract in one register with its renewal date, and draft the investor update for Soroush to edit.</p></div>
 <details class="proof"><summary>Proof from my CV</summary><ul><li>Investment Principal at Firemark Ventures since 2023: six direct early-stage investments and two fund investments.</li><li>Head of Partnerships at e-bot7: owned a P&amp;L and the partner agreements behind it.</li></ul>
 <div class="chips"><span class="chip">Due diligence</span><span class="chip">Board reporting</span><span class="chip">Financial modelling</span><span class="chip">Contract management</span></div></details>
 </div></details></div></div>
-<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 19v-1a3 3 0 0 0-2-2.8M15 4.2a3 3 0 0 1 0 5.6"/></svg></div><div>
+<div class="entry"><div class="ico" style="--ic:#7A4CB8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 19v-1a3 3 0 0 0-2-2.8M15 4.2a3 3 0 0 1 0 5.6"/></svg></div><div>
 <p class="et">People, payroll and equity</p><p class="es">Payroll, onboarding, rituals and option grants, done carefully.</p>
 <details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
 <div><p class="lab">What you need</p><p>Payroll, people ops, team rituals and the ESOP run accurately and discreetly for a remote team.</p></div><div><p class="lab">What I’ve done</p><p>Option pools, cap tables and term sheets were part of every one of my investments. At e-bot7 I started building my own team, three of us before the acquisition, so I know the back office that comes with owning a P&amp;L.</p></div><div><p class="lab">How I’d do it here</p><p>Check every contract, payroll record and option grant in month one, run payroll through a provider rather than by hand, write down how the team meets and plans, and run the next grant round end to end, including walking each person through their equity.</p></div>
 <details class="proof"><summary>Proof from my CV</summary><ul><li>e-bot7 (2020 to 2022) was my first leadership role, with no playbook. The lessons were about hiring good people and prioritising work.</li><li>At e-bot7 I built and led a team of two with budget responsibility, through the acquisition by LivePerson.</li></ul>
 <div class="chips"><span class="chip">People ops</span><span class="chip">ESOP and cap tables</span><span class="chip">Remote teams</span></div></details>
 </div></details></div></div>
-<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg></div><div>
+<div class="entry"><div class="ico" style="--ic:#057642"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg></div><div>
 <p class="et">SOC 2</p><p class="es">From “we should” to an auditor’s report.</p>
 <details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
 <div><p class="lab">What you need</p><p>Someone to lead SOC 2, at a company whose customers expect its own security to be beyond reproach.</p></div><div><p class="lab">What I’ve done</p><p>I haven’t run a SOC 2 audit. I have a bias for structure and disciplined execution, and I think myself into new topics fast, lately with the help of AI. SOC 2 rewards exactly that: clear owners, deadlines and evidence.</p></div><div><p class="lab">How I’d do it here</p><p>Find out which deal is waiting on the report, pick a compliance platform and auditor, give every gap an owner (with Alex owning the technical controls), and get to a Type 1 report with the Type 2 period running.</p></div>
 <details class="proof"><summary>Proof from my CV</summary><ul><li>At NavVis I built the business plan and go-to-market for a new software unit, then supported its roll-out, including the launch of its solution partner program.</li><li>Later, integrating NavVis into the platforms of SAP, Dassault Systèmes and HERE Technologies and co-developing solutions with them.</li></ul>
 <div class="chips"><span class="chip">Structured execution</span><span class="chip">Enterprise partners</span><span class="chip">Programme roll-out</span></div></details>
 </div></details></div></div>
-<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg></div><div>
+<div class="entry"><div class="ico" style="--ic:#B24020"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg></div><div>
 <p class="et">GTM ops with Soroush</p><p class="es">Contracts and security reviews that never slow a deal.</p>
 <details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
 <div><p class="lab">What you need</p><p>Customer contracts, security due diligence and invoicing that keep pace with Soroush’s deals, plus ideas on how to scale GTM from here.</p></div><div><p class="lab">What I’ve done</p><p>At e-bot7 I built the partner programme from scratch: 30+ partners across Europe and about 20% of revenue within 18 months, including the agreements behind it. Across e-bot7 and NavVis I ran co-sell motions with partners, worked alongside strong sales leaders, and helped build and run expansion plans for new products and regions.</p></div><div><p class="lab">How I’d do it here</p><p>One standard contract pack, a security questionnaire answer bank so most questionnaires go back inside a week, every redline tracked, and a clean path from quote to invoice to cash.</p></div>
 <details class="proof"><summary>Proof from my CV</summary><ul><li>Built NavVis’s partner ecosystem from scratch: strategic software partnerships with SAP, Dassault Systèmes and HERE Technologies, with joint GTM motions run alongside their sales and marketing teams.</li><li>At e-bot7, a SaaS partner programme built from zero with sales, customer success, product and solution engineering: 25+ partners across Europe and 20% of company revenue within 18 months.</li></ul>
 <div class="chips"><span class="chip">GTM strategy</span><span class="chip">Partnerships</span><span class="chip">Enterprise sales</span></div></details>
 </div></details></div></div>
-<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><div>
+<div class="entry"><div class="ico" style="--ic:#C37D16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><div>
 <p class="et">Hiring</p><p class="es">A hiring plan the runway can afford, then the searches.</p>
 <details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
 <div><p class="lab">What you need</p><p>A hiring roadmap with the numbers behind it, plus sourcing, interview loops and offers.</p></div><div><p class="lab">What I’ve done</p><p>At both my startup roles I was part of hiring, and at e-bot7 I hired for my own team. As an investor, judging founders and teams was at the heart of every decision, and modelling what a plan does to runway was daily work.</p></div><div><p class="lab">How I’d do it here</p><p>Turn the hiring wish list into a costed, sequenced plan that shows what each hire does to runway, then run each search with the hiring manager across Australian and US time zones.</p></div>
 <details class="proof"><summary>Proof from my CV</summary><ul><li>Joined NavVis at 25 people and left at 200, so I’ve watched hiring at that pace from the inside.</li><li>At e-bot7 I built a team, an onboarding process and a partner portal to run the programme through.</li></ul>
 <div class="chips"><span class="chip">Hiring plans</span><span class="chip">Interview loops</span><span class="chip">Onboarding</span></div></details>
 </div></details></div></div>
-<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg></div><div>
+<div class="entry"><div class="ico" style="--ic:#C2185B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg></div><div>
 <p class="et">Marketing support</p><p class="es">Customer wins turned into stories people read.</p>
 <details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
 <div><p class="lab">What you need</p><p>Case studies and social posts that turn findings at customers into proof for the next buyer.</p></div><div><p class="lab">What I’ve done</p><p>In my partner and GTM programmes I built case studies, ran events, and wrote and published comms. I’m not a marketing specialist, but it was always part of the job, and I know how insurance and fintech buyers judge a young vendor.</p></div><div><p class="lab">How I’d do it here</p><p>Turn customer findings into short stories like the Town and 0x ones, and keep a steady LinkedIn rhythm for Soroush and the company.</p></div>
 <details class="proof"><summary>Proof from my CV</summary><ul><li>Three months into NavVis I was sent to a pitch competition and won.</li><li>Dassault Systèmes flew me to Shanghai to present NavVis to Asian delegations at their flagship event, in front of hundreds of people.</li></ul>
 <div class="chips"><span class="chip">Case studies</span><span class="chip">Events</span><span class="chip">Pitching</span></div></details>
 </div></details></div></div>
-<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2M6 18l2-2m8-8 2-2M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg></div><div>
+<div class="entry"><div class="ico" style="--ic:#00838F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2M6 18l2-2m8-8 2-2M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg></div><div>
 <p class="et">AI-native operations</p><p class="es">A small team that runs like a bigger one.</p>
 <details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
 <div><p class="lab">What you need</p><p>Operations built around AI, so the team spends its time on the product and customers.</p></div><div><p class="lab">What I’ve done</p><p>I build and run my own AI agent systems every day, and I help my team at work get set up with AI. I learn fast, and I’m happy to share more about the projects I’ve built.</p></div><div><p class="lab">How I’d do it here</p><p>In the first 60 days, automate two of the most repetitive jobs, such as first drafts of security questionnaires and chasing receipts, then pick the next two.</p></div>
@@ -178,22 +193,27 @@ aside h3{font-size:1rem;font-weight:600;margin-bottom:.6rem}
 <div class="card pad" id="featured"><h2>Featured</h2><p class="sub">Beyond the job description</p>
 <div class="feat"><p class="tag">Highlight</p><h3>One more thing I’d bring</h3><p>My startup years put me on every side of GTM. I’ve sold directly and co-sold, in the US and China and alongside the former head of sales at Microsoft Germany. I built a partner programme that had to scale across the UK, France, Germany and Spain, made the programmes and marketing materials, ran the events and won pitch awards along the way. When Harmony opens a new market or channel, I’ve done that groundwork before.</p></div></div>
 
-<div class="card pad" id="plan"><h2>Where I’m new</h2><p class="clamp" data-c style="margin-bottom:.1rem">I haven’t run payroll, a month-end close or a SOC 2 audit myself. All three are well-trodden processes with good providers and platforms; the hard part is follow-through, getting the right people to deliver on time with evidence. That’s what my time at two fast-scaling startups taught me. Here is how I’d spend the first 90 days.</p><button class="more" type="button">…see more</button>
-<h2 style="font-size:1.05rem;margin:1.4rem 0 .2rem">First 90 days</h2><div class="plan"><div class="segs"><button type="button" class="seg on" data-i="0"><b>Learn and stabilise</b><span>Days 1 to 30</span></button><button type="button" class="seg" data-i="1"><b>Build</b><span>Days 31 to 60</span></button><button type="button" class="seg" data-i="2"><b>Run</b><span>Days 61 to 90</span></button></div><div class="track"><article class="pcard"><p class="pk">Phase 1 of 3 · Days 1 to 30</p><h3>Learn and stabilise</h3><ul><li>Get access to the bank, books, payroll and contracts.</li><li>List every recurring deadline.</li><li>Close the first month with the bookkeeper.</li><li>Find out where SOC 2 stands and which deal needs it.</li></ul></article><article class="pcard"><p class="pk">Phase 2 of 3 · Days 31 to 60</p><h3>Build</h3><ul><li>A one-page monthly pack for the founders and a 13-week cash view.</li><li>One contract pack and a security questionnaire answer bank.</li><li>SOC 2 platform and auditor chosen, every gap with an owner.</li><li>A costed hiring plan.</li></ul></article><article class="pcard"><p class="pk">Phase 3 of 3 · Days 61 to 90</p><h3>Run</h3><ul><li>SOC 2 Type 1 booked or done, with the Type 2 period running.</li><li>The next option grant round run end to end.</li><li>Every new deal through the contract pack.</li><li>Two workflows automated.</li></ul></article></div>
-<div class="pnav"><button type="button" class="arr prev" aria-label="Previous phase">&#8592;</button><span class="cnt">1 / 3</span><button type="button" class="arr next" aria-label="Next phase">&#8594;</button></div></div>
-<p class="by90"><b>By day 90,</b> the back office runs on a monthly rhythm without the founders, and Soroush spends his time on customers.</p><p class="closing">I’d adjust all of this once I know what’s already in place, which is one of my first questions for you.</p></div>
+<div class="card pad" id="plan"><h2>Where I’m new</h2>
+<p style="margin-bottom:1.2rem">I haven’t run payroll, a month-end close or a SOC 2 audit myself. All three are well-trodden processes with good providers and platforms; the hard part is follow-through, getting the right people to deliver on time with evidence. That’s where I’m strong.</p>
+<div class="gap"><details class="gp2" style="--ic:#0A66C2"><summary><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><b>I run and steer projects</b><span class="gl">Cross-functional work with many owners, kept on one track.</span><span class="gm">See how</span></summary><ul><li>At e-bot7 I aligned sales, customer success, product and solution engineering behind one partner programme.</li><li>I built and led a team of two with budget responsibility through the acquisition by LivePerson.</li><li>At NavVis I built the business plan and go-to-market for a new software unit, then supported its roll-out.</li></ul></details><details class="gp2" style="--ic:#7A4CB8"><summary><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.5-4.5"/></svg></span><b>Level of detail</b><span class="gl">Checked line by line, the way investors and auditors expect.</span><span class="gm">See how</span></summary><ul><li>As an investor I ran due diligence on every deal: financials, models and board reporting, checked line by line.</li><li>Six direct early-stage investments and two fund investments, each taken from first meeting to close.</li></ul></details><details class="gp2" style="--ic:#057642"><summary><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b>Bias to action</b><span class="gl">I start before it’s perfect and fix as I go.</span><span class="gm">See how</span></summary><ul><li>The e-bot7 partner channel went from zero to 20% of company revenue within 18 months.</li><li>I taught myself to build my own agent systems with Claude Code, and this page is one of them.</li></ul></details></div>
+<p class="by90"><b>In practice:</b> for payroll, the month-end close and SOC 2, I’d pick the right provider, give every task an owner and a date, and check the evidence myself.</p></div>
 </main>
 <aside>
 <div class="card ci" id="contact"><h3>Contact info</h3><span>Email</span><a href="mailto:shuber.hq@gmail.com?subject=Harmony%20Intelligence">shuber.hq@gmail.com</a><span>LinkedIn</span><a href="https://www.linkedin.com/in/simon-huber-1a893a77/" target="_blank" rel="noopener">View profile</a></div>
+<div class="card"><h3>In numbers</h3><div class="kpis">
+<div class="kpi" style="--ic:#0A66C2"><b>20%</b><span>of e-bot7 revenue from the partner channel in 18 months</span></div>
+<div class="kpi" style="--ic:#057642"><b>25+</b><span>partners across Europe</span></div>
+<div class="kpi" style="--ic:#7A4CB8"><b>8</b><span>investments at Firemark Ventures</span></div>
+<div class="kpi" style="--ic:#C37D16"><b>25→200</b><span>people at NavVis while I was there</span></div></div></div>
 <div class="card"><h3>Career at a glance</h3><ul class="tl">
-<li><b>Investment Principal</b>Firemark Ventures (IAG)<br><span>2023 to present · Sydney</span></li>
-<li><b>Head of Partnerships</b>e-bot7, acquired by LivePerson<br><span>2020 to 2022 · Munich</span></li>
-<li><b>Strategic Partner Manager</b>NavVis<br><span>2019 to 2020 · Munich</span></li>
-<li><b>Strategic Business Development</b>NavVis<br><span>2016 to 2018 · 25 to nearly 200 people</span></li>
-<li><b>Venture Capital Analyst</b>Senovo<br><span>2015 to 2016 · Munich</span></li>
-<li><b>MSc Business Administration</b>LMU Munich<br><span>2015 to 2017</span></li>
-<li><b>BSc Business Administration</b>University of Augsburg<br><span>2010 to 2014 · Erasmus at Heriot-Watt, Edinburgh</span></li></ul></div>
-<div class="card"><h3>Skills</h3><div class="sk"><span class="chip">Strategic partnerships</span><span class="chip">Co-sell and GTM strategy</span><span class="chip">Financial analysis and due diligence</span><span class="chip">Executive stakeholder management</span><span class="chip">Venture capital and fundraising</span><span class="chip">Business strategy and GTM design</span><span class="chip">AI and workflow automation</span><span class="chip">Team-building and leadership</span></div></div>
+<li style="--ic:#0A66C2"><b>Investment Principal</b>Firemark Ventures (IAG)<br><span>2023 to present · Sydney</span></li>
+<li style="--ic:#057642"><b>Head of Partnerships</b>e-bot7, acquired by LivePerson<br><span>2020 to 2022 · Munich</span></li>
+<li style="--ic:#7A4CB8"><b>Strategic Partner Manager</b>NavVis<br><span>2019 to 2020 · Munich</span></li>
+<li style="--ic:#7A4CB8"><b>Strategic Business Development</b>NavVis<br><span>2016 to 2018 · 25 to nearly 200 people</span></li>
+<li style="--ic:#C37D16"><b>Venture Capital Analyst</b>Senovo<br><span>2015 to 2016 · Munich</span></li>
+<li style="--ic:#00838F"><b>MSc Business Administration</b>LMU Munich<br><span>2015 to 2017</span></li>
+<li style="--ic:#00838F"><b>BSc Business Administration</b>University of Augsburg<br><span>2010 to 2014 · Erasmus at Heriot-Watt, Edinburgh</span></li></ul></div>
+<div class="card"><h3>Skills</h3><div class="sk"><span class="chip sc" style="--ic:#0A66C2">Strategic partnerships</span><span class="chip sc" style="--ic:#057642">Co-sell and GTM strategy</span><span class="chip sc" style="--ic:#7A4CB8">Financial analysis and due diligence</span><span class="chip sc" style="--ic:#B24020">Executive stakeholder management</span><span class="chip sc" style="--ic:#C37D16">Venture capital and fundraising</span><span class="chip sc" style="--ic:#00838F">Business strategy and GTM design</span><span class="chip sc" style="--ic:#C2185B">AI and workflow automation</span><span class="chip sc" style="--ic:#5B6B7A">Team-building and leadership</span></div></div>
 </aside></div>
 <p class="foot">Built in an evening with Claude, as a small example of how I’d work.</p>
 <script>
