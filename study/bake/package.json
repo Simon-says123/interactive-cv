@@ -1,0 +1,8 @@
+{
+  "name": "study-bake",
+  "private": true,
+  "description": "Renders the Study room into images for Deploy-operator/study. Run: npm install && node bake.js",
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

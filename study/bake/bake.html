@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Study bake</title>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body style="margin:0;background:transparent">
+<script type="module">
+// Renders the Study room into the images the site uses. Driven by bake.js.
+import * as THREE from 'three';
+import {buildScene} from './scene.js';
+
+const W = 1440, H = 900, DPR = 2;               // output is 2880 x 1800
+const SAND = '#D9C29A';
+
+// Clickable objects. Each key is one panel on the site.
+const OBJS = {
+  desk:      {tags: ['desk'],                 sub: {show: ['desk', 'laptop'], t: [5.6, 2.4, 5.6], z: 1.32, sh: 3.2}},
+  laptop:    {tags: ['laptop'],               sub: {show: ['laptop'],    t: [6.5, 3.0, 5.1], z: 2.1,  sh: 2.2}},
+  bookshelf: {tags: ['bookshelf'],            sub: {show: ['bookshelf'], t: [0.7, 2.6, 2.7], z: 1.55, sh: 3.0}},
+  pinboard:  {tags: ['pinboard'],             sub: {show: ['pinboard'],  t: [0.1, 3.7, 6.7], z: 1.9,  sh: 2.6}},
+  portrait:  {tags: ['portrait'],             sub: {show: ['portrait'],  t: [2.2, 3.6, 0.1], z: 1.9,  sh: 2.6}},
+  window:    {tags: ['window'],               sub: {show: ['window'],    t: [5.8, 3.5, 0.1], z: 1.6,  sh: 2.9}},
+  chess:     {tags: ['chess'],                sub: {show: ['chess'],     t: [1.85, 1.6, 7.9], z: 1.9, sh: 2.5}},
+  sport:     {tags: ['surfboard', 'racket'],  sub: {show: ['surfboard', 'racket'], t: [8.7, 2.4, 1.0], z: 1.45, sh: 3.0}},
+};
+const KEYS = Object.keys(OBJS);
+const keyOfTag = {};
+KEYS.forEach(k => OBJS[k].tags.forEach(t => keyOfTag[t] = k));
+
+const {scene, reg} = await buildScene();
+const meshes = [];
+scene.traverse(o => { if (o.isMesh) meshes.push(o); });
+const origMat = new Map(meshes.map(m => [m, m.material]));
+
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(DPR); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setClearColor(0x000000, 0);
+
+const asp = W / H, fh = 7.8;
+const cam = new THREE.OrthographicCamera(-fh * asp, fh * asp, fh, -fh, 0.1, 200);
+const dir = new THREE.Vector3(1, 0.78, 1).normalize();
+function camOverview() {
+  const target = new THREE.Vector3(5, 2.6, 5);
+  cam.zoom = 1; cam.position.copy(target).addScaledVector(dir, 40); cam.lookAt(target); cam.updateProjectionMatrix();
+}
+function camSub(sub) {
+  const right = new THREE.Vector3(1, 0, -1).normalize();
+  const t2 = new THREE.Vector3(...sub.t).addScaledVector(right, sub.sh / sub.z * 1.32);
+  cam.zoom = sub.z; cam.position.copy(t2).addScaledVector(dir, 40); cam.lookAt(t2); cam.updateProjectionMatrix();
+}
+
+// Colour handling: inactive objects become luminance grey, as in the mock-ups.
+const col = new THREE.Color();
+function paint(activeTags) {
+  for (const r of reg) {
+    if (activeTags === 'all' || activeTags.includes(r.obj)) {
+      r.mat.color.setHex(r.hex); if (r.mapGrey) { r.mat.map = r.map; r.mat.needsUpdate = true; }
+    } else {
+      col.setHex(r.hex); const lin = col.r * 0.2126 + col.g * 0.7152 + col.b * 0.0722;
+      r.mat.color.setRGB(lin, lin, lin); if (r.mapGrey) { r.mat.map = r.mapGrey; r.mat.needsUpdate = true; }
+    }
+  }
+}
+function lit() {
+  meshes.forEach(m => { m.material = origMat.get(m); m.visible = true; });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+}
+function snap() {
+  const c = document.createElement('canvas'); c.width = W * DPR; c.height = H * DPR;
+  c.getContext('2d').drawImage(renderer.domElement, 0, 0); return c;
+}
+
+// ID pass: each clickable object in a flat, exact red value; everything else black.
+const idMats = KEYS.map((k, i) => new THREE.MeshBasicMaterial({color: new THREE.Color().setRGB((i + 1) * 24 / 255, 0, 0)}));
+const black = new THREE.MeshBasicMaterial({color: 0x000000});
+// No anti-aliasing here, so edges never blend two IDs into a third.
+const idRenderer = new THREE.WebGLRenderer({antialias: false, alpha: true, preserveDrawingBuffer: true});
+idRenderer.setPixelRatio(DPR); idRenderer.setSize(W, H); idRenderer.setClearColor(0x000000, 0);
+idRenderer.toneMapping = THREE.NoToneMapping; idRenderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+function renderId() {
+  meshes.forEach(m => { const k = keyOfTag[m.userData.obj]; m.material = k ? idMats[KEYS.indexOf(k)] : black; });
+  idRenderer.render(scene, cam);
+  const c = document.createElement('canvas'); c.width = W * DPR; c.height = H * DPR;
+  c.getContext('2d').drawImage(idRenderer.domElement, 0, 0); lit(); return c;
+}
+
+const enc = (c, type = 'image/webp', q = 0.9) => c.toDataURL(type, q);
+
+window.bake = async () => {
+  const out = {files: {}, objects: {}};
+  camOverview();
+
+  // 1. Whole room in grey, and whole room in colour.
+  lit(); paint([]); renderer.render(scene, cam); const grey = snap();
+  out.files['room-grey.webp'] = enc(grey, 'image/webp', 0.88);
+  paint('all'); renderer.render(scene, cam); const colour = snap();
+
+  // 2. ID map: hit-test image (quarter size, lossless) and per-object colour cutouts.
+  const id = renderId();
+  const idData = id.getContext('2d').getImageData(0, 0, id.width, id.height).data;
+  const colData = colour.getContext('2d').getImageData(0, 0, colour.width, colour.height).data;
+  const hit = document.createElement('canvas'); hit.width = W / 2; hit.height = H / 2;
+  const hctx = hit.getContext('2d'); hctx.imageSmoothingEnabled = false; hctx.drawImage(id, 0, 0, hit.width, hit.height);
+  out.files['room-hit.png'] = enc(hit, 'image/png');
+
+  KEYS.forEach((k, i) => {
+    const v = (i + 1) * 24; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+    const mask = new Uint8ClampedArray(id.width * id.height);
+    for (let p = 0, n = 0; p < idData.length; p += 4, n++) {
+      if (idData[p + 3] > 0 && Math.abs(idData[p] - v) <= 6 && idData[p + 1] < 6) {
+        mask[n] = 255; const x = n % id.width, y = (n / id.width) | 0;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+    }
+    x0 = Math.max(0, x0 - 2); y0 = Math.max(0, y0 - 2); x1 = Math.min(id.width - 1, x1 + 2); y1 = Math.min(id.height - 1, y1 + 2);
+    const w = x1 - x0 + 1, h = y1 - y0 + 1;
+    // Mask canvas, softened by a hair so edges are not jagged.
+    const m = document.createElement('canvas'); m.width = w; m.height = h;
+    const md = m.getContext('2d').createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const a = mask[(y + y0) * id.width + x + x0]; md.data[(y * w + x) * 4 + 3] = a; }
+    m.getContext('2d').putImageData(md, 0, 0);
+    const ms = document.createElement('canvas'); ms.width = w; ms.height = h;
+    const msx = ms.getContext('2d'); msx.filter = 'blur(0.7px)'; msx.drawImage(m, 0, 0);
+    const cut = document.createElement('canvas'); cut.width = w; cut.height = h;
+    const cx = cut.getContext('2d'); const cd = cx.createImageData(w, h); const mm = msx.getImageData(0, 0, w, h).data;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const s = ((y + y0) * colour.width + x + x0) * 4, d = (y * w + x) * 4;
+      cd.data[d] = colData[s]; cd.data[d + 1] = colData[s + 1]; cd.data[d + 2] = colData[s + 2];
+      cd.data[d + 3] = Math.min(colData[s + 3], mm[d + 3]);
+    }
+    cx.putImageData(cd, 0, 0);
+    out.files[`obj-${k}.webp`] = enc(cut, 'image/webp', 0.9);
+    out.objects[k] = {x: x0 / id.width, y: y0 / id.height, w: w / id.width, h: h / id.height, r: v};
+  });
+
+  // 3. Dive-in views: zoomed room, dimmed, with the object crisp and in colour on top.
+  for (const k of KEYS) {
+    const sub = OBJS[k].sub; camSub(sub);
+    lit(); paint(OBJS[k].tags); renderer.render(scene, cam); const base = snap();
+    meshes.forEach(m => { if (!sub.show.includes(m.userData.obj)) m.visible = false; });
+    renderer.render(scene, cam); const top = snap();
+    meshes.forEach(m => { m.visible = true; });
+    const c = document.createElement('canvas'); c.width = W * DPR; c.height = H * DPR; const g = c.getContext('2d');
+    g.fillStyle = SAND; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(base, 0, 0); g.globalAlpha = 0.7; g.fillRect(0, 0, c.width, c.height); g.globalAlpha = 1; g.drawImage(top, 0, 0);
+    out.files[`dive-${k}.webp`] = enc(c, 'image/webp', 0.86);
+  }
+  camOverview(); paint([]);
+  return out;
+};
+window.READY = true;
+</script></body></html>
