@@ -253,6 +253,7 @@ for (const [file, route] of Object.entries(FIT_PAGES)) {
     fs.copyFileSync(path.join(__dirname, 'fit', file), path.join(outDir, 'index.html'));
     fs.copyFileSync(path.join(__dirname, 'fit', 'portrait.jpg'), path.join(outDir, 'portrait.jpg'));
     fs.copyFileSync(path.join(__dirname, 'fit', 'cover.jpg'), path.join(outDir, 'cover.jpg'));
+    fs.copyFileSync(path.join(__dirname, 'fit', 'hi-logo.png'), path.join(outDir, 'hi-logo.png'));
     console.log(`[build] Fit page → ${d}/${route}/index.html`);
   });
 }
