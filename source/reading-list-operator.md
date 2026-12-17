@@ -26,19 +26,19 @@
     Both are auto-generated.
 -->
 
+## ENTRY: evans-ai-questions
+tag: Strategy
+title: AI Questions
+author: Benedict Evans
+url: https://static1.squarespace.com/static/50363cf324ac8e905e7df861/t/6afe293472e19d05894f58bb/1795041588199/2026+11+AI+Questions.pdf
+why: Evans is good at separating what we know about AI from what is still open. Worth reading before you commit your roadmap or your hiring plan to one view of where this goes.
+
 ## ENTRY: skill-building-agent-era
 tag: AI Tools
 title: Skill-Building in the Agent Era
 author: Shiv Sakhuja
 url: https://x.com/shivsakhuja/status/2047124337191444844
 why: Skill-building is still the bottleneck in agentic systems, and that has direct implications for how you hire and what you actually need from your team. Worth reading if you are figuring out what "AI-ready" means in practice, not just in theory.
-
-## ENTRY: chamath-2025-letter
-tag: Strategy
-title: 2025 Annual Letter
-author: Chamath Palihapitiya
-url: https://chamath.substack.com/p/2025-annual-letter
-why: The clearest framework I've read for how the AI stack is stratifying. If you are building a company right now, understanding where value accrues in the stack should shape which bets you make on tooling, positioning, and where you compete.
 
 ## ENTRY: a16z-enterprise-ai
 tag: AI Tools
