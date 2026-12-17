@@ -224,6 +224,28 @@ function buildFromMd(mdFile, readingListMdFile, outputDir, label) {
   console.log(`[build]   reading entries:   ${readingEntries.length}`);
 }
 
+// ── THE STUDY (Operator site only) ───────────────────────────────────────────
+//
+// source/study.html → Deploy-operator/study/index.html, with the same content
+// injection as the classic CV plus the baked room map (study/bake writes
+// Deploy-operator/study/img/room.json; rerun `node study/bake/bake.js` after
+// changing the room scene).
+
+function buildStudy() {
+  const studyTemplate = fs.readFileSync(path.join(__dirname, 'study.html'), 'utf8');
+  const parsed  = parseMd(fs.readFileSync(path.join(__dirname, 'content-operator.md'), 'utf8'));
+  const reading = parseReadingListMd(fs.readFileSync(path.join(__dirname, 'reading-list-operator.md'), 'utf8'));
+  const room    = fs.readFileSync(path.join(ROOT, 'Deploy-operator', 'study', 'img', 'room.json'), 'utf8');
+
+  const output = studyTemplate
+    .replace('// __CONTENT_INJECT__', generateVcJs(parsed) + '\n\n' + generateReadingListJs(reading))
+    .replace('// __ROOM_INJECT__', `const ROOM = ${room.trim()};`);
+
+  const outputPath = path.join(ROOT, 'Deploy-operator', 'study', 'index.html');
+  fs.writeFileSync(outputPath, output, 'utf8');
+  console.log(`[build] The Study  → Deploy-operator/study/index.html (${(Buffer.byteLength(output) / 1024).toFixed(1)} KB)`);
+}
+
 // ── ENSURE OUTPUT DIRECTORIES EXIST ──────────────────────────────────────────
 
 ['Deploy-operator', 'Deploy-vc'].forEach(d => {
@@ -238,5 +260,6 @@ function buildFromMd(mdFile, readingListMdFile, outputDir, label) {
 
 buildFromMd('content-operator.md', 'reading-list-operator.md', 'Deploy-operator', 'Operator site');
 buildFromMd('content-vc.md',       'reading-list-vc.md',       'Deploy-vc',       'VC site      ');
+buildStudy();
 
 console.log('[build] Done.');
