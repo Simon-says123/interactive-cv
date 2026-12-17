@@ -126,7 +126,7 @@ aside h3{font-size:1rem;font-weight:600;margin-bottom:.6rem}
 .hi-ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:99999;padding:1rem;animation:hif .25s ease}
 .hi-m{position:relative;z-index:1;background:#fff;border-radius:14px;max-width:580px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden;font-family:inherit}
 .hi-cv{height:120px;background:#0A66C2 url(cover.jpg) center 45%/cover}
-.hi-b{padding:1.5rem 2rem 2rem}
+.hi-b{padding:2.25rem 2.25rem 2rem}
 .hi-logo{height:40px;width:auto;display:block}
 .hi-b h2{font-size:1.6rem;margin:1rem 0 .5rem;color:#1d2226}
 .hi-b p{font-size:1.1rem;line-height:1.5;color:#38434f;margin:0 0 .6rem}
@@ -241,4 +241,4 @@ const show=i=>{cur=Math.max(0,Math.min(2,i));cs.forEach((c,k)=>c.classList.toggl
 const go=i=>{show(i);tr.scrollTo({left:cs[cur].offsetLeft-tr.offsetLeft,behavior:'smooth'})};
 pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);sg.forEach((g,k)=>g.onclick=()=>go(k));cs.forEach((c,k)=>c.onclick=()=>go(k));
 let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const x=tr.scrollLeft;let b=0;cs.forEach((c,k)=>{if(Math.abs(c.offsetLeft-tr.offsetLeft-x)<Math.abs(cs[b].offsetLeft-tr.offsetLeft-x))b=k});if(b!==cur)show(b)},80)});show(0)}
-</script><div class="hi-ov" id="hi" role="dialog" aria-modal="true" aria-labelledby="hi-t"><div class="hi-m"><div class="hi-cv"></div><div class="hi-b"><img class="hi-logo" src="hi-logo.png" alt="Harmony Intelligence"><h2 id="hi-t">Hi Elysha,</h2><p>Instead of checking my LinkedIn, I’ve mapped my skills and past experience to HI’s job description.</p><p class="sig">Speak soon!<br><span style="color:#38434f;font-weight:400">Simon</span></p><button class="hi-btn" onclick="document.getElementById('hi').remove()">Click here to enter</button></div></div></div></body></html>
+</script><div class="hi-ov" id="hi" role="dialog" aria-modal="true" aria-labelledby="hi-t"><div class="hi-m"><div class="hi-b"><img class="hi-logo" src="hi-logo.png" alt="Harmony Intelligence"><h2 id="hi-t">Hi Elysha,</h2><p>Instead of checking my LinkedIn, I’ve mapped my skills and past experience to HI’s job description.</p><p class="sig">Speak soon!<br><span style="color:#38434f;font-weight:400">Simon</span></p><button class="hi-btn" onclick="document.getElementById('hi').remove()">Click here to enter</button></div></div></div></body></html>
