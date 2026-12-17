@@ -32,7 +32,7 @@ h2{font-size:1.25rem;font-weight:600;margin-bottom:.25rem}
 .sub{font-size:.85rem;color:var(--muted);margin-bottom:1rem}
 .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .clamp.x{display:block}
-.more{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;cursor:pointer;padding:0;margin-top:.1rem}
+.ab p+p,.abm p{margin-top:.7rem}.abm{display:none}.ab.x .abm{display:block}@media print{.abm{display:block}}.more{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;cursor:pointer;padding:0;margin-top:.1rem}
 .more:hover{color:var(--blue);text-decoration:underline}
 .entry{display:grid;grid-template-columns:48px 1fr;gap:.9rem;padding:1rem 0;border-top:1px solid var(--line)}
 .entry:first-of-type{border-top:0}
@@ -121,7 +121,7 @@ aside h3{font-size:1rem;font-weight:600;margin-bottom:.6rem}
 </div></div>
 
 <div class="card pad" id="about"><h2>About</h2>
-<p class="clamp" data-c>I’m an experienced operator: I’ve built programmes from scratch, owned a P&amp;L and worn many hats at companies that scaled 10x, including taking an AI startup’s partner channel from zero to about 20% of revenue. Since then I’ve spent three years as an investor deep in startups’ finances, contracts and board reporting, and I build my own AI agent systems. I bring structure to messy projects and would like to own business operations at Harmony, from finance and people to SOC 2 and deal admin, so Soroush and Alex can build and sell.</p><button class="more" type="button">…see more</button>
+<div class="ab"><p>I’m an experienced operator: I’ve built programmes from scratch, owned a P&amp;L and worn many hats at companies that scaled 10x, including taking an AI startup’s partner channel from zero to about 20% of revenue.</p><div class="abm"><p>Since then I’ve spent three years as an investor deep in startups’ finances, contracts and board reporting, and I build my own AI agent systems.</p><p>I bring structure to messy projects and would like to own business operations at Harmony, from finance and people to SOC 2 and deal admin, so Soroush and Alex can build and sell.</p></div><button class="more abt" type="button">…see more</button></div>
 <p class="sub" style="margin:.8rem 0 0">This page is how I’d do the Founding BizOps &amp; GTM role. My CV covers where I’ve been.</p></div>
 
 <div class="card pad" id="fit"><h2>Fit map</h2><p class="sub">The seven things the role asks for, and how I’d take each on. Tap a tile for the detail. Each one opens further into proof from my CV.</p>
@@ -202,6 +202,7 @@ document.querySelectorAll('[data-c]').forEach(p => {
   if (p.scrollHeight <= p.clientHeight + 2) { b.remove(); return; }
   b.addEventListener('click', () => { const x = p.classList.toggle('x'); b.textContent = x ? 'see less' : '…see more'; });
 });
+document.querySelectorAll('.abt').forEach(b=>b.addEventListener('click',()=>{const w=b.parentElement;const x=w.classList.toggle('x');b.textContent=x?'see less':'…see more';}));
 window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(t => { t.removeAttribute('name'); t.open = true; }));
 const tr=document.querySelector('.track');if(tr){const cs=[...tr.children],sg=[...document.querySelectorAll('.seg')],pv=document.querySelector('.prev'),nx=document.querySelector('.next'),ct=document.querySelector('.cnt');let cur=0;
 const show=i=>{cur=Math.max(0,Math.min(2,i));cs.forEach((c,k)=>c.classList.toggle('on',k===cur));sg.forEach((g,k)=>{g.classList.toggle('on',k===cur);g.classList.toggle('done',k<cur)});pv.disabled=cur===0;nx.disabled=cur===2;ct.textContent=(cur+1)+' / 3'};
