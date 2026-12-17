@@ -58,6 +58,13 @@ form.inp input{flex:1;background:transparent;border:0;outline:0;color:var(--crea
 form.inp input::placeholder{color:#9FB0C2}
 form.inp button{background:var(--ochre);color:var(--ink);border:0;border-radius:50%;width:30px;height:30px;font-weight:700;cursor:pointer}
 .qc{cursor:pointer}
+a.mag,a.vid,a.sticky,.spots a{text-decoration:none;color:inherit}
+a.sticky{display:block}
+.spots a{color:#D9A752;font-size:12px;white-space:nowrap}
+.card .links a{color:#D9A752;text-decoration:none;margin-right:14px}
+.cb i{cursor:pointer}
+.cb.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){.room-stage,.panel,.dive,.room-stage .obj,.hov{transition:opacity .2s !important}}
 @media (max-aspect-ratio:1/1){:root{--sw:170vw}}
 .panel{overflow-x:hidden}
@@ -544,6 +551,145 @@ document.querySelectorAll('.qc').forEach(c => {
 document.getElementById('askForm').addEventListener('submit', e => {
   e.preventDefault(); const i = document.getElementById('askInput'); askSimon(i.value); i.value = '';
 });
+
+// ---- Panels: small interactions on top of the mock-up markup ----
+const $p = k => document.querySelector(`[data-panel="${k}"]`);
+const btnByText = (sec, t) => [...sec.querySelectorAll('.btn')].find(b => b.textContent.trim().startsWith(t));
+const toLink = (el, href) => {
+  const a = document.createElement('a'); a.className = el.className; a.style.cssText = el.style.cssText;
+  a.href = href; if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+  a.append(...el.childNodes); el.replaceWith(a); return a;
+};
+const chipFilter = (sec, onPick) => {
+  const chips = [...sec.querySelectorAll('.tabs')[0].children];
+  chips.forEach(c => { c.setAttribute('role', 'button'); c.tabIndex = 0;
+    const go = () => { chips.forEach(x => x.classList.toggle('on', x === c)); onPick(c.textContent.trim()); };
+    c.addEventListener('click', go); c.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  });
+};
+
+// Chess: a verified mate in two (1. Qg8+ Rxg8 2. Nf7#). Only the solution is accepted.
+{
+  const sec = $p('chess'), cb = sec.querySelector('.cb'), mv = sec.querySelector('.pz .mv'), note = [...sec.querySelectorAll('.au')].pop();
+  const GL = {K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙', k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟'};
+  const START = 'r4r1k/1p4pp/1qp4N/3Q4/8/8/PP3PPP/4R1K1';
+  const SOL = [[27, 6, 5, 6], [23, 13]]; // white from, to, black reply from, to
+  let B, step, sel, done;
+  const parse = f => { const b = []; for (const ch of f.replace(/\//g, '')) /\d/.test(ch) ? b.push(...Array(+ch).fill('')) : b.push(ch); return b; };
+  const white = p => p && p === p.toUpperCase();
+  function targets(i) {
+    const p = B[i], r = i >> 3, c = i & 7, out = [], add = (rr, cc) => { if (rr < 0 || rr > 7 || cc < 0 || cc > 7) return false; const j = rr * 8 + cc; if (white(B[j])) return false; out.push(j); return !B[j]; };
+    const slide = ds => ds.forEach(([dr, dc]) => { for (let k = 1; k < 8 && add(r + dr * k, c + dc * k); k++); });
+    const R = [[1, 0], [-1, 0], [0, 1], [0, -1]], D = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+    if (p === 'Q') slide([...R, ...D]); if (p === 'R') slide(R); if (p === 'B') slide(D);
+    if (p === 'N') [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].forEach(([a, b]) => add(r + a, c + b));
+    if (p === 'K') [...R, ...D].forEach(([a, b]) => add(r + a, c + b));
+    if (p === 'P') { if (!B[i - 8]) out.push(i - 8); if (r === 6 && !B[i - 8] && !B[i - 16]) out.push(i - 16); [i - 9, i - 7].forEach(j => { if (Math.abs((j & 7) - c) === 1 && B[j] && !white(B[j])) out.push(j); }); }
+    return out;
+  }
+  function draw() {
+    const t = sel != null ? targets(sel) : [];
+    cb.innerHTML = B.map((p, i) => { const r = i >> 3, c = i & 7;
+      return `<i class="${(r + c) % 2 ? 'd' : 'l'}${i === sel ? ' sel' : ''}" data-sq="${i}">${p ? `<span class="${white(p) ? 'w' : 'b'}">${GL[p]}</span>` : ''}${t.includes(i) ? `<em class="${p ? 'cap' : ''}"></em>` : ''}${c === 0 ? `<u class="rk">${8 - r}</u>` : ''}${r === 7 ? `<u class="fl">${'abcdefgh'[c]}</u>` : ''}</i>`; }).join('');
+  }
+  const say = (m, t) => { mv.innerHTML = m; note.textContent = t; };
+  function reset() { B = parse(START); step = 0; sel = null; done = false; draw(); say('1. <b>?</b>', 'Click a piece, then a square. Wrong moves shake and snap back.'); }
+  function move(a, b) { B[b] = B[a]; B[a] = ''; }
+  function play(a, b) {
+    const s = SOL[step];
+    if (a !== s[0] || b !== s[1]) { cb.classList.remove('shake'); void cb.offsetWidth; cb.classList.add('shake'); sel = null; draw(); say(mv.innerHTML, 'Not quite. Black slips away. Try again.'); return; }
+    move(a, b); sel = null; draw();
+    if (step === 0) { say('1. Qg8+ <b>…</b>', 'A queen sacrifice. Black has to take.'); setTimeout(() => { move(5, 6); draw(); step = 1; say('1. Qg8+ Rxg8 2. <b>?</b>', 'The king is boxed in by its own rook. Finish it.'); }, 650); }
+    else { done = true; say('1. Qg8+ Rxg8 2. <b>Nf7#</b>', 'Smothered mate. Nicely done.'); }
+  }
+  cb.addEventListener('click', e => {
+    const sq = e.target.closest('[data-sq]'); if (!sq || done) return; const i = +sq.dataset.sq;
+    if (white(B[i])) { sel = sel === i ? null : i; draw(); return; }
+    if (sel != null && targets(sel).includes(i)) play(sel, i);
+  });
+  btnByText(sec, 'Hint').addEventListener('click', () => { if (done) return; sel = step === 0 ? 27 : 23; draw(); say(mv.innerHTML, step === 0 ? 'Start with the queen. Sometimes you give the best piece away.' : 'The knight delivers it.'); });
+  btnByText(sec, 'Reset').addEventListener('click', reset);
+  btnByText(sec, 'Solution').addEventListener('click', () => { reset(); setTimeout(() => play(27, 6), 300); setTimeout(() => play(23, 13), 1500); });
+  const cc = toLink(btnByText(sec, 'Play me'), 'https://www.chess.com/play/online'); cc.textContent = 'Play on chess.com →';
+  reset();
+}
+
+// Reading rack: covers open the original, chips filter, hover shows my note.
+{
+  const sec = $p('bookshelf'), note = sec.querySelector('.note');
+  const mags = [...sec.querySelectorAll('.mag')].map((m, i) => { const e = READING_LIST[i]; if (!e) return null; const a = toLink(m, e.url); a.dataset.tag = e.tag; a.dataset.i = i; return a; }).filter(Boolean);
+  const showNote = a => { const e = READING_LIST[+a.dataset.i]; note.innerHTML = `<b>Simon's note</b>${esc(e.why.split(/(?<=\.)\s/)[0])}<span>Read it →</span>`; a.appendChild(note); };
+  mags.forEach(a => { a.addEventListener('mouseenter', () => showNote(a)); a.addEventListener('focus', () => showNote(a)); });
+  chipFilter(sec, t => mags.forEach(a => { a.style.display = /^All/.test(t) || a.dataset.tag === t ? '' : 'none'; }));
+  const v = toLink(sec.querySelector('.vid'), 'https://www.youtube.com/results?search_query=OpenAI+Skydive+intro');
+  v.querySelector('.du').textContent = 'Watch on YouTube';
+}
+
+// My Sydney: spots open in Google Maps, live Sydney time, coffee invite.
+{
+  const sec = $p('window');
+  const maps = ['https://www.google.com/maps/search/?api=1&query=North+Bondi+Beach+Sydney', 'https://www.google.com/maps/search/?api=1&query=Mapo+Campbell+Parade+Bondi+Beach', 'https://share.google/CUjgdPh9GLWU0b7wi'];
+  sec.querySelectorAll('.spots > div > span').forEach((s, i) => toLink(s, maps[i]));
+  const sub = sec.querySelector('.sub');
+  const tick = () => { const t = new Intl.DateTimeFormat('en-AU', {hour: 'numeric', minute: '2-digit', timeZone: 'Australia/Sydney', timeZoneName: 'short'}).format(new Date()); sub.textContent = `Based in Bondi. Here's where you'll find me · ${t}`; };
+  tick(); setInterval(tick, 30000);
+  toLink(btnByText(sec, 'Grab a coffee'), "mailto:simon.huber1990@gmail.com?subject=Coffee%20in%20Bondi%3F");
+}
+
+// AI builds: pick a build to read it; chips filter by type.
+{
+  const sec = $p('laptop'), card = sec.querySelector('.card'), lis = [...sec.querySelectorAll('.li')];
+  const SOON = {problem: 'Write-up coming soon.', ai: 'Ask me about it in the portrait.', result: ''};
+  const BUILDS = [
+    {name: 'Simon.ai, the site you\'re in', type: 'Apps', meta: 'APP · 2026', problem: 'A PDF CV can\'t show how I actually work.', ai: 'Claude Code agents in parallel threads, a 3D room generated from code, every change shipped as a reviewed PR.', result: 'Live site, Ask Simon chat, this study.', links: [['Classic CV', '/'], ['PR history', 'https://github.com/Simon-says123/interactive-cv/pulls?q=is%3Apr']]},
+    {name: 'Book Club app', type: 'Apps', meta: 'APP', problem: 'Our book club ran on group chats and forgotten ratings.', ai: 'My first vibe-coded app, built in Lovable.', result: 'A mobile app the club actually uses to schedule meetings, rate books and keep track of what we\'ve read.', links: [['Visit', 'https://book-clubbers.com/']]},
+    {name: 'Handy', type: 'Apps', meta: 'APP', ...SOON, links: []},
+    {name: 'Dad\'s company website', type: 'Websites', meta: 'WEBSITE', ...SOON, links: []},
+    {name: 'Second Brain', type: 'Agents & skills', meta: 'AGENTS & SKILLS', ...SOON, links: []}
+  ];
+  let cur = 0, filter = 'All';
+  function show() {
+    const b = BUILDS[cur];
+    card.innerHTML = `<div class="meta2">${esc(b.meta)}</div><div class="t2">${esc(b.name)}</div><div class="kv"><b>Problem</b><span>${esc(b.problem)}</span><b>How AI helped</b><span>${esc(b.ai)}</span>${b.result ? `<b>Result</b><span>${esc(b.result)}</span>` : ''}</div>${b.links.length ? `<div class="links">${b.links.map(([t, u]) => `<a href="${u}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t} →</a>`).join('')}</div>` : ''}`;
+    card.style.display = filter === 'All' || b.type === filter ? '' : 'none';
+    const rest = BUILDS.map((x, i) => i).filter(i => i !== cur);
+    lis.forEach((li, k) => { const i = rest[k], x = BUILDS[i]; li.dataset.i = i; li.querySelector('.meta2').textContent = x.meta.split(' · ')[0]; li.querySelector('.t3').textContent = x.name; li.style.display = filter === 'All' || x.type === filter ? '' : 'none'; });
+  }
+  lis.forEach(li => { li.style.cursor = 'pointer'; li.addEventListener('click', () => { cur = +li.dataset.i; show(); }); });
+  chipFilter(sec, t => { filter = t; const first = BUILDS.findIndex(b => t === 'All' || b.type === t); if (BUILDS[cur].type !== t && t !== 'All' && first >= 0) cur = first; show(); });
+  toLink(sec.querySelector('.sticky'), 'https://github.com/Simon-says123/interactive-cv/pulls?q=is%3Apr');
+  show();
+}
+
+// Surf trip: click a break to see its stop.
+{
+  const sec = $p('sport'), svg = sec.querySelector('svg');
+  const STOPS = [
+    ['Manly · Sydney', 66, 392, 'Where the trip starts.', 'start'], ['Merewether · Newcastle', 112, 338, 'Beach and reef breaks.', 'start'],
+    ['Seal Rocks', 188, 305, 'Beaches around Sugarloaf Point.', 'start'], ['Crescent Head', 234, 225, 'Long right-hand point break.', 'start'],
+    ['Angourie', 269, 116, 'Right-hand point, surfing reserve.', 'start'], ['Lennox Head', 293, 72, 'Long right-hand point break.', 'end'],
+    ['Byron Bay · The Pass', 297, 62, 'Right-hand point, end of the road.', 'end']
+  ];
+  const names = STOPS.map(s => s[0]);
+  svg.querySelectorAll('circle, g').forEach(n => n.remove());
+  svg.querySelectorAll('text').forEach(n => { if (names.includes(n.textContent)) n.remove(); });
+  const layer = document.createElementNS('http://www.w3.org/2000/svg', 'g'); svg.appendChild(layer);
+  let cur = 3;
+  function draw() {
+    layer.innerHTML = STOPS.map(([n, x, y, , side], i) => {
+      const on = i === cur, end = i === 0 || i === STOPS.length - 1;
+      const lx = side === 'end' ? x - 14 : x + 14, ly = n.startsWith('Byron') ? y - 6 : y + 4;
+      return `<g data-stop="${i}" style="cursor:pointer">${on ? `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#D9A752" stroke-opacity=".35" stroke-width="6"/>` : ''}<circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on ? 9 : 6}" fill="${on || end ? '#D9A752' : '#162639'}" stroke="#D9A752" stroke-width="2"/>${on ? '' : `<text x="${lx}" y="${ly}" text-anchor="${side}" fill="#D5DCE4" font-size="11.5" font-family="Inter">${n}</text>`}</g>`;
+    }).join('') + (() => {
+      const [n, x, y, d] = STOPS[cur], right = x + 222 < 464, px = right ? x + 22 : x - 218, py = y < 140 ? y + 24 : Math.min(y - 46, 300);
+      return `<g transform="translate(${px},${py})"><rect width="196" height="88" rx="8" fill="#F3EFE6"/>${right && y - py > 8 && y - py < 80 ? `<path d="M0,${y - py - 6} l-10,6 l10,6z" fill="#F3EFE6"/>` : ''}<text x="14" y="22" fill="#A4533F" font-size="10" font-family="Inter" font-weight="700" letter-spacing="1.4">STOP ${cur + 1} OF 7</text><text x="14" y="44" fill="#162639" font-size="17" font-family="Newsreader, Georgia, serif">${n}</text><text x="14" y="64" fill="#444" font-size="11.5" font-family="Inter">${d}</text></g>`;
+    })();
+  }
+  layer.addEventListener('click', e => { const g = e.target.closest('[data-stop]'); if (g) { cur = +g.dataset.stop; draw(); } });
+  draw();
+  const ask = btnByText(sec, 'Ask me for a surf spot');
+  ask.addEventListener('click', () => { location.hash = 'ask'; askSimon('Where should I go surfing near Sydney?'); });
+}
 
 if (matchMedia('(hover: none)').matches) hint.textContent = 'This is my study. Tap anything that catches your eye.';
 route();
