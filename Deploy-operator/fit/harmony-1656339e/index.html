@@ -1,477 +1,211 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Simon Huber · Harmony Intelligence</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="data:text/css," rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  /* Same tokens as source/template.html (the interactive CV) */
-  :root {
-    --text:           #F2EDE6;
-    --text-secondary: #9A9490;
-    --accent:         #C8895C;
-    --accent-hover:   #E0A070;
-    --divider:        rgba(255,255,255,0.08);
-    --panel-bg:       rgba(15, 10, 25, 0.55);
-  }
-
-  body {
-    background: linear-gradient(-45deg, #130920, #0d1830, #1c0a18, #091420, #1a0e2a);
-    background-size: 400% 400%;
-    animation: gradientFlow 22s ease infinite;
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-weight: 300;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  @keyframes gradientFlow {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
-  @media (prefers-reduced-motion: reduce) { body { animation: none; } }
-
-  .container { max-width: 840px; margin: 0 auto; padding: 0 2.5rem; }
-
-  .serif {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-weight: 300;
-  }
-
-  .eyebrow {
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-
-  /* ─── TOP LINE ──────────────────────────────────────────────── */
-
-  header {
-    padding: 6rem 0 4rem;
-    border-bottom: 1px solid var(--divider);
-    margin-bottom: 5rem;
-  }
-
-  .hero-name {
-    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
-    line-height: 1;
-    letter-spacing: -0.01em;
-    margin-bottom: 1.5rem;
-  }
-
-  header .eyebrow { margin-bottom: 2.5rem; }
-
-  .headline {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: clamp(1.3rem, 2.6vw, 1.6rem);
-    line-height: 1.45;
-    max-width: 62ch;
-    margin-bottom: 1.75rem;
-  }
-
-  .subline {
-    font-size: 0.82rem;
-    font-style: italic;
-    color: var(--accent);
-    letter-spacing: 0.02em;
-    line-height: 1.6;
-  }
-
-  .subline a { color: inherit; }
-
-  /* ─── SECTIONS ──────────────────────────────────────────────── */
-
-  section { margin-bottom: 6rem; }
-
-  .section-heading {
-    font-size: 1.7rem;
-    line-height: 1.1;
-    margin-bottom: 0.6rem;
-  }
-
-  .section-tagline { margin-bottom: 2.5rem; line-height: 1.6; }
-
-  /* ─── FIT MAP TILES ─────────────────────────────────────────── */
-
-  .tiles { display: grid; gap: 0.75rem; }
-
-  .tile {
-    border: 1px solid var(--divider);
-    background: rgba(255,255,255,0.015);
-    transition: border-color 0.25s ease, background 0.25s ease;
-  }
-
-  .tile:hover,
-  .tile[open] {
-    border-color: rgba(200, 137, 92, 0.5);
-    background: rgba(200, 137, 92, 0.04);
-  }
-
-  .tile summary {
-    list-style: none;
-    cursor: pointer;
-    display: grid;
-    grid-template-columns: 2rem 1fr 1.1rem;
-    gap: 1rem;
-    align-items: start;
-    padding: 1.4rem;
-  }
-
-  .tile summary::-webkit-details-marker { display: none; }
-
-  .tile summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
-
-  .tile-num {
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    color: var(--text-secondary);
-    padding-top: 0.3rem;
-  }
-
-  .tile-title {
-    font-size: 0.75rem;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    line-height: 1.4;
-    margin-bottom: 0.4rem;
-  }
-
-  .tile-line {
-    font-size: 0.82rem;
-    line-height: 1.65;
-    color: var(--text-secondary);
-  }
-
-  .tile-toggle {
-    width: 1.1rem;
-    height: 1.1rem;
-    color: var(--accent);
-    transition: transform 0.32s ease;
-    margin-top: 0.15rem;
-  }
-
-  .tile[open] .tile-toggle { transform: rotate(180deg); }
-
-  .tile-body {
-    padding: 0 1.4rem 1.6rem calc(1.4rem + 3rem);
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  .tile-body .label {
-    font-size: 0.62rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.4rem;
-  }
-
-  .tile-body p:not(.label) {
-    font-size: 0.86rem;
-    line-height: 1.75;
-    max-width: 62ch;
-  }
-
-  /* ─── BAND ──────────────────────────────────────────────────── */
-
-  .band {
-    border: 1px solid var(--divider);
-    border-left: 1px solid var(--accent);
-    background: var(--panel-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 2.25rem 2rem;
-  }
-
-  .band .section-heading { margin-bottom: 1.25rem; }
-
-  .band p {
-    font-size: 0.9rem;
-    line-height: 1.85;
-    max-width: 66ch;
-  }
-
-  /* ─── WHERE I'M NEW + 90 DAYS ───────────────────────────────── */
-
-  .new-body {
-    font-size: 0.9rem;
-    line-height: 1.85;
-    max-width: 66ch;
-    margin-bottom: 3rem;
-  }
-
-  .phases {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-
-  .phase {
-    border-top: 1px solid var(--accent);
-    padding-top: 1.25rem;
-  }
-
-  .phase-when { margin-bottom: 0.35rem; font-size: 0.62rem; }
-
-  .phase-name {
-    font-size: 1.45rem;
-    line-height: 1;
-    margin-bottom: 1rem;
-  }
-
-  .phase p:last-child {
-    font-size: 0.8rem;
-    line-height: 1.75;
-  }
-
-  .by-90 {
-    border: 1px solid var(--divider);
-    padding: 1.25rem 1.4rem;
-    font-size: 0.9rem;
-    line-height: 1.7;
-    margin-bottom: 1.75rem;
-  }
-
-  .by-90 strong { font-weight: 400; color: var(--accent); }
-
-  .closing {
-    font-size: 0.85rem;
-    font-style: italic;
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
-
-  /* ─── FOOTER ────────────────────────────────────────────────── */
-
-  footer {
-    border-top: 1px solid var(--divider);
-    padding: 3rem 0 4rem;
-    text-align: center;
-  }
-
-  .footer-line {
-    font-size: 0.85rem;
-    font-style: italic;
-    color: var(--text);
-    margin-bottom: 1.25rem;
-  }
-
-  .contact-row {
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    color: var(--text-secondary);
-    line-height: 2;
-  }
-
-  .contact-row a {
-    color: var(--accent);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s ease, color 0.2s ease;
-  }
-
-  .contact-row a:hover { color: var(--accent-hover); border-color: var(--accent-hover); }
-
-  .contact-row .sep { margin: 0 0.5rem; opacity: 0.5; }
-
-  /* ─── MOBILE ────────────────────────────────────────────────── */
-
-  @media (max-width: 640px) {
-    .container { padding: 0 1.5rem; }
-    header { padding: 3.5rem 0 2.5rem; margin-bottom: 3.5rem; }
-    section { margin-bottom: 4rem; }
-    .tile summary { grid-template-columns: 1.5rem 1fr 1.1rem; gap: 0.75rem; padding: 1.2rem; }
-    .tile-body { padding: 0 1.2rem 1.4rem; }
-    .band { padding: 1.75rem 1.4rem; }
-    .phases { grid-template-columns: 1fr; gap: 2rem; }
-    .contact-row .sep { display: none; }
-    .contact-row a, .contact-row .who { display: block; }
-  }
-
-  /* ─── PRINT ─────────────────────────────────────────────────── */
-
-  @media print {
-    :root { --text: #1a1520; --text-secondary: #5b5560; --divider: rgba(0,0,0,0.15); --panel-bg: transparent; }
-    @page { margin: 16mm 14mm; }
-    body { background: #fff; animation: none; }
-    .container { padding: 0; }
-    header { padding: 0 0 2rem; margin-bottom: 2.5rem; }
-    section { margin-bottom: 3rem; }
-    .tile, .band, .phase, .by-90 { break-inside: avoid; background: none; }
-    .tile-toggle { display: none; }
-    .tile summary { grid-template-columns: 2rem 1fr; }
-    .band { backdrop-filter: none; -webkit-backdrop-filter: none; }
-    footer { padding: 2rem 0 0; }
-  }
-</style>
-</head>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F4F2EE;--card:#fff;--line:#E8E6E1;--text:rgba(0,0,0,.9);--muted:rgba(0,0,0,.6);--blue:#0A66C2;--blue-d:#004182;--blue-l:#EAF3FC;--green:#057642}
+body{background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .in{max-width:1128px;margin:0 auto;padding:.6rem 1.25rem;display:flex;justify-content:space-between;align-items:center;font-size:.85rem}
+.top b{font-weight:600}
+.top nav{display:flex;gap:1.4rem}.top nav a{color:var(--muted);text-decoration:none}.top nav a:hover{color:var(--text)}
+.grid{max-width:1128px;margin:1.5rem auto;padding:0 1.25rem;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1.5rem;align-items:start}
+.card{background:var(--card);border-radius:10px;box-shadow:0 0 0 1px rgba(0,0,0,.08);margin-bottom:.6rem;overflow:hidden}
+.pad{padding:1.5rem}
+.cover{height:170px;background:radial-gradient(circle at 20% 120%,#7FB6E8 0,transparent 45%),radial-gradient(circle at 85% -20%,#C9DDF0 0,transparent 50%),linear-gradient(120deg,#0A3D72,#0A66C2 55%,#4A90D2)}
+.prof{padding:0 1.5rem 1.5rem;position:relative}
+.ava{width:152px;height:152px;border-radius:50%;border:4px solid #fff;margin-top:-104px;object-fit:cover;background:#fff;display:block}
+h1{font-size:1.6rem;font-weight:600;line-height:1.25;margin-top:.75rem}
+.hl{font-size:1rem;margin:.25rem 0 .35rem}
+.loc{font-size:.85rem;color:var(--muted)}.loc a{color:var(--blue);font-weight:600;text-decoration:none}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.b{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;padding:.4rem 1rem;font-weight:600;font-size:.92rem;text-decoration:none;border:1px solid var(--blue);color:var(--blue);background:#fff;cursor:pointer;font-family:inherit;transition:background .15s,box-shadow .15s}
+.b:hover{background:var(--blue-l);box-shadow:inset 0 0 0 1px var(--blue)}
+.b.p{background:var(--blue);color:#fff}.b.p:hover{background:var(--blue-d)}
+.open{margin-top:1.1rem;background:#EEF3F8;border-radius:8px;padding:.8rem 1rem;font-size:.88rem;max-width:420px}
+.open b{display:block;font-weight:600}
+.open span{color:var(--muted)}
+h2{font-size:1.25rem;font-weight:600;margin-bottom:.25rem}
+.sub{font-size:.85rem;color:var(--muted);margin-bottom:1rem}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.clamp.x{display:block}
+.more{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;cursor:pointer;padding:0;margin-top:.1rem}
+.more:hover{color:var(--blue);text-decoration:underline}
+.entry{display:grid;grid-template-columns:48px 1fr;gap:.9rem;padding:1rem 0;border-top:1px solid var(--line)}
+.entry:first-of-type{border-top:0}
+.ico{width:48px;height:48px;border-radius:6px;background:var(--blue-l);display:grid;place-items:center;color:var(--blue)}
+.ico svg{width:24px;height:24px}
+.et{font-weight:600;font-size:.98rem}
+.es{font-size:.88rem;color:var(--muted);margin-bottom:.35rem}
+details.fit>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;color:var(--muted);font-weight:600;font-size:.88rem;border-radius:4px;padding:.15rem .3rem;margin-left:-.3rem}
+details.fit>summary::-webkit-details-marker,details.proof>summary::-webkit-details-marker{display:none}
+details.fit>summary:hover{background:#F3F2EF;color:var(--text)}
+details.fit>summary::after{content:"Show details";}
+details.fit[open]>summary::after{content:"Hide details"}
+details.fit>summary svg{width:16px;height:16px;transition:transform .25s}
+details.fit[open]>summary svg{transform:rotate(180deg)}
+.layer{margin-top:.9rem;display:grid;gap:1.1rem}
+.layer>div:not(.x){border-left:3px solid var(--blue);padding:.1rem 0 .1rem .9rem}.layer>div:nth-child(2){border-color:#5B9BD9}.layer>div:nth-child(3){border-color:var(--green)}.lab{font-size:1rem;font-weight:600;color:var(--blue);margin-bottom:.2rem}.layer>div:nth-child(3) .lab{color:var(--green)}
+.layer p:not(.lab){font-size:.92rem}
+details.proof{border:1px solid var(--line);border-radius:8px;background:#FAFAF9}
+details.proof>summary{list-style:none;cursor:pointer;padding:.65rem .85rem;font-weight:600;font-size:.88rem;color:var(--blue);display:flex;justify-content:space-between}
+details.proof>summary::after{content:"+";font-size:1.1rem;line-height:1}
+details.proof[open]>summary::after{content:"–"}
+details.proof ul{padding:0 .85rem .3rem 2rem;font-size:.88rem}
+details.proof li{margin-bottom:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:.3rem .85rem .85rem}
+.chip{font-size:.78rem;border:1px solid #C9C6BF;border-radius:999px;padding:.15rem .6rem;color:var(--muted)}
+.feat{border:1px solid var(--line);border-radius:8px;padding:1.1rem;background:linear-gradient(180deg,#F6FAFE,#fff)}
+.feat .tag{font-size:.75rem;color:var(--muted);margin-bottom:.35rem}
+.feat h3{font-size:1.05rem;font-weight:600;margin-bottom:.35rem}
+.feat p{font-size:.92rem}
+.plan{margin-top:.6rem}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:.9rem}
+.seg{border:0;background:none;text-align:left;cursor:pointer;font:inherit;padding:.55rem 0 0;border-top:4px solid #D6E6F6;color:var(--muted);transition:border-color .25s,color .25s}
+.seg b{display:block;font-size:.85rem;font-weight:600}.seg span{font-size:.75rem}
+.seg.on,.seg.done{border-color:var(--blue)}.seg.on{color:var(--text)}
+.track{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding-bottom:.2rem}
+.track::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 78%;scroll-snap-align:start;border:1px solid var(--line);border-radius:10px;padding:1.2rem 1.3rem;background:#fff;transition:border-color .25s,opacity .25s;opacity:.55;cursor:pointer}
+.pcard.on{border-color:var(--blue);opacity:1;box-shadow:0 2px 10px rgba(10,102,194,.08);cursor:default}
+.pk{font-size:.75rem;color:var(--blue);font-weight:600;margin-bottom:.25rem}
+.pcard h3{font-size:1.15rem;font-weight:600;margin-bottom:.6rem}
+.pcard ul{list-style:none;display:grid;gap:.45rem}
+.pcard li{position:relative;padding-left:1.6rem;font-size:.92rem}
+.pcard li::before{content:"";position:absolute;left:0;top:.2rem;width:14px;height:14px;border:1.5px solid var(--blue);border-radius:4px}
+.pnav{display:flex;justify-content:flex-end;align-items:center;gap:.6rem;margin-top:.7rem}
+.cnt{font-size:.8rem;color:var(--muted);min-width:2.5rem;text-align:center}
+.arr{width:36px;height:36px;border-radius:50%;border:1px solid var(--blue);background:#fff;color:var(--blue);font-size:1.05rem;cursor:pointer;transition:background .15s}
+.arr:hover{background:var(--blue-l)}.arr:disabled{opacity:.3;cursor:default;background:#fff}
+@media(max-width:900px){.pcard{flex-basis:88%}.seg b{font-size:.78rem}}
+@media print{.track{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.pcard{opacity:1}.pnav{display:none}}
+.post{border-top:1px solid var(--line);padding:1rem 0}
+.post:first-of-type{border-top:0;padding-top:.25rem}
+.ph{display:flex;gap:.7rem;align-items:center;margin-bottom:.6rem}
+.ph img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.ph b{display:block;font-size:.88rem;font-weight:600;line-height:1.2}.ph span{font-size:.75rem;color:var(--muted)}
+.post h3{font-size:.98rem;font-weight:600;margin-bottom:.2rem}
+.post p{font-size:.92rem}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:.2rem 0 1rem}
+.prog i{height:6px;border-radius:3px;background:#D6E6F6}.prog i.on{background:var(--blue)}
+.by90{background:var(--blue-l);border-radius:8px;padding:.9rem 1rem;font-size:.95rem;margin-top:.5rem}
+.by90 b{color:var(--blue)}
+.closing{font-size:.88rem;color:var(--muted);margin-top:.9rem}
+aside .card{padding:1.1rem 1.2rem}
+aside h3{font-size:1rem;font-weight:600;margin-bottom:.6rem}
+.ci a{display:block;color:var(--blue);font-weight:600;text-decoration:none;font-size:.88rem;margin:.15rem 0 .55rem;word-break:break-all}.ci a:hover{text-decoration:underline}
+.ci span{font-size:.78rem;color:var(--muted);display:block}
+.tl{list-style:none;position:relative;padding-left:1.1rem}
+.tl::before{content:"";position:absolute;left:4px;top:.45rem;bottom:.45rem;width:1px;background:var(--line)}
+.tl li{position:relative;margin-bottom:.7rem;font-size:.85rem}
+.tl li::before{content:"";position:absolute;left:-1.1rem;top:.4rem;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.tl b{display:block;font-weight:600}.tl span{color:var(--muted);font-size:.78rem}
+.sk{display:flex;flex-wrap:wrap;gap:.4rem}
+.foot{font-size:.78rem;color:var(--muted);text-align:center;padding:1rem .5rem 2.5rem}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.top nav{display:none}.ava{width:112px;height:112px;margin-top:-72px}.cover{height:110px}.pad,.prof{padding-left:1rem;padding-right:1rem}}
+@media print{body{background:#fff}.top,.btns,.more,details.fit>summary{display:none}.clamp{display:block}.card{box-shadow:0 0 0 1px #ddd;break-inside:avoid}.grid{grid-template-columns:1fr 240px}}
+</style></head>
 <body>
-<div class="container">
+<div class="top"><div class="in"><b>Simon Huber · for Harmony Intelligence</b><nav><a href="#about">About</a><a href="#fit">Fit map</a><a href="#featured">Featured</a><a href="#plan">First 90 days</a></nav></div></div>
+<div class="grid"><main>
+<div class="card"><div class="cover"></div><div class="prof">
+<img class="ava" src="portrait.jpg" alt="Portrait of Simon Huber">
+<h1>Simon Huber</h1>
+<p class="hl">Operator · Investor · AI builder</p>
+<p class="loc">Sydney, Australia · <a href="#contact">Contact info</a></p>
+<div class="btns"><a class="b p" href="mailto:shuber.hq@gmail.com?subject=Harmony%20Intelligence">Message</a><a class="b" href="#fit">See the fit map</a></div>
+<div class="open"><b>Interested in</b>Founding BizOps &amp; GTM at Harmony Intelligence<br><span>Call with Elysha, Friday 18 December, 9am AEDT</span></div>
+</div></div>
 
-  <header>
-    <h1 class="hero-name serif">Simon Huber</h1>
-    <p class="eyebrow">For Harmony Intelligence · Founding BizOps &amp; GTM</p>
-    <p class="headline">I’m an experienced operator: I’ve built programmes from scratch, owned a P&amp;L and worn many hats at companies that scaled 10x, including taking an AI startup’s partner channel from zero to about 20% of revenue. Since then I’ve spent three years as an investor deep in startups’ finances, contracts and board reporting, and I build my own AI agent systems. I bring structure to messy projects and would like to own business operations at Harmony, from finance and people to SOC 2 and deal admin, so Soroush and Alex can build and sell.</p>
-    <p class="subline">This page is how I’d do the Founding BizOps &amp; GTM role. My CV covers where I’ve been.</p>
-  </header>
+<div class="card pad" id="about"><h2>About</h2>
+<p class="clamp" data-c>I’m an experienced operator: I’ve built programmes from scratch, owned a P&amp;L and worn many hats at companies that scaled 10x, including taking an AI startup’s partner channel from zero to about 20% of revenue. Since then I’ve spent three years as an investor deep in startups’ finances, contracts and board reporting, and I build my own AI agent systems. I bring structure to messy projects and would like to own business operations at Harmony, from finance and people to SOC 2 and deal admin, so Soroush and Alex can build and sell.</p><button class="more" type="button">…see more</button>
+<p class="sub" style="margin:.8rem 0 0">This page is how I’d do the Founding BizOps &amp; GTM role. My CV covers where I’ve been.</p></div>
 
-  <section aria-labelledby="fit-heading">
-    <h2 class="section-heading serif" id="fit-heading">Fit map</h2>
-    <p class="section-tagline eyebrow">The seven things the role asks for, and how I’d take each on. Tap a tile for the detail.</p>
+<div class="card pad" id="fit"><h2>Fit map</h2><p class="sub">The seven things the role asks for, and how I’d take each on. Tap a tile for the detail. Each one opens further into proof from my CV.</p>
+<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 16V9m4 7V5m4 11v-5m4 5V7"/></svg></div><div>
+<p class="et">Finance and admin</p><p class="es">Books, reporting and contracts that run without the founders.</p>
+<details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
+<div><p class="lab">What you need</p><p>Monthly financial reporting, invoicing and vendor contracts handled at the level of detail investors and auditors expect, so the founders only see the decisions.</p></div><div><p class="lab">What I’ve done</p><p>That level of detail is what I had to deliver as an investor in every due diligence across 10+ deals: financials, models and board reporting, checked line by line. I know what a founder and an investor need from a monthly update, and what gets missed.</p></div><div><p class="lab">How I’d do it here</p><p>Close the month with your bookkeeper by the 5th business day, send the founders one page on cash, burn, runway and billings, keep every vendor contract in one register with its renewal date, and draft the investor update for Soroush to edit.</p></div>
+<details class="proof"><summary>Proof from my CV</summary><ul><li>Investment Principal at Firemark Ventures since 2023: six direct early-stage investments and two fund investments.</li><li>Head of Partnerships at e-bot7: owned a P&amp;L and the partner agreements behind it.</li></ul>
+<div class="chips"><span class="chip">Due diligence</span><span class="chip">Board reporting</span><span class="chip">Financial modelling</span><span class="chip">Contract management</span></div></details>
+</div></details></div></div>
+<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 19v-1a3 3 0 0 0-2-2.8M15 4.2a3 3 0 0 1 0 5.6"/></svg></div><div>
+<p class="et">People, payroll and equity</p><p class="es">Payroll, onboarding, rituals and option grants, done carefully.</p>
+<details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
+<div><p class="lab">What you need</p><p>Payroll, people ops, team rituals and the ESOP run accurately and discreetly for a remote team.</p></div><div><p class="lab">What I’ve done</p><p>Option pools, cap tables and term sheets were part of every one of my investments. At e-bot7 I started building my own team, three of us before the acquisition, so I know the back office that comes with owning a P&amp;L.</p></div><div><p class="lab">How I’d do it here</p><p>Check every contract, payroll record and option grant in month one, run payroll through a provider rather than by hand, write down how the team meets and plans, and run the next grant round end to end, including walking each person through their equity.</p></div>
+<details class="proof"><summary>Proof from my CV</summary><ul><li>e-bot7 (2020 to 2022) was my first leadership role, with no playbook. The lessons were about hiring good people and prioritising work.</li><li>At e-bot7 I built and led a team of two with budget responsibility, through the acquisition by LivePerson.</li></ul>
+<div class="chips"><span class="chip">People ops</span><span class="chip">ESOP and cap tables</span><span class="chip">Remote teams</span></div></details>
+</div></details></div></div>
+<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg></div><div>
+<p class="et">SOC 2</p><p class="es">From “we should” to an auditor’s report.</p>
+<details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
+<div><p class="lab">What you need</p><p>Someone to lead SOC 2, at a company whose customers expect its own security to be beyond reproach.</p></div><div><p class="lab">What I’ve done</p><p>I haven’t run a SOC 2 audit. I have a bias for structure and disciplined execution, and I think myself into new topics fast, lately with the help of AI. SOC 2 rewards exactly that: clear owners, deadlines and evidence.</p></div><div><p class="lab">How I’d do it here</p><p>Find out which deal is waiting on the report, pick a compliance platform and auditor, give every gap an owner (with Alex owning the technical controls), and get to a Type 1 report with the Type 2 period running.</p></div>
+<details class="proof"><summary>Proof from my CV</summary><ul><li>At NavVis I built the business plan and go-to-market for a new software unit, then supported its roll-out, including the launch of its solution partner program.</li><li>Later, integrating NavVis into the platforms of SAP, Dassault Systèmes and HERE Technologies and co-developing solutions with them.</li></ul>
+<div class="chips"><span class="chip">Structured execution</span><span class="chip">Enterprise partners</span><span class="chip">Programme roll-out</span></div></details>
+</div></details></div></div>
+<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg></div><div>
+<p class="et">GTM ops with Soroush</p><p class="es">Contracts and security reviews that never slow a deal.</p>
+<details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
+<div><p class="lab">What you need</p><p>Customer contracts, security due diligence and invoicing that keep pace with Soroush’s deals, plus ideas on how to scale GTM from here.</p></div><div><p class="lab">What I’ve done</p><p>At e-bot7 I built the partner programme from scratch: 30+ partners across Europe and about 20% of revenue within 18 months, including the agreements behind it. Across e-bot7 and NavVis I ran co-sell motions with partners, worked alongside strong sales leaders, and helped build and run expansion plans for new products and regions.</p></div><div><p class="lab">How I’d do it here</p><p>One standard contract pack, a security questionnaire answer bank so most questionnaires go back inside a week, every redline tracked, and a clean path from quote to invoice to cash.</p></div>
+<details class="proof"><summary>Proof from my CV</summary><ul><li>Built NavVis’s partner ecosystem from scratch: strategic software partnerships with SAP, Dassault Systèmes and HERE Technologies, with joint GTM motions run alongside their sales and marketing teams.</li><li>At e-bot7, a SaaS partner programme built from zero with sales, customer success, product and solution engineering: 25+ partners across Europe and 20% of company revenue within 18 months.</li></ul>
+<div class="chips"><span class="chip">GTM strategy</span><span class="chip">Partnerships</span><span class="chip">Enterprise sales</span></div></details>
+</div></details></div></div>
+<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><div>
+<p class="et">Hiring</p><p class="es">A hiring plan the runway can afford, then the searches.</p>
+<details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
+<div><p class="lab">What you need</p><p>A hiring roadmap with the numbers behind it, plus sourcing, interview loops and offers.</p></div><div><p class="lab">What I’ve done</p><p>At both my startup roles I was part of hiring, and at e-bot7 I hired for my own team. As an investor, judging founders and teams was at the heart of every decision, and modelling what a plan does to runway was daily work.</p></div><div><p class="lab">How I’d do it here</p><p>Turn the hiring wish list into a costed, sequenced plan that shows what each hire does to runway, then run each search with the hiring manager across Australian and US time zones.</p></div>
+<details class="proof"><summary>Proof from my CV</summary><ul><li>Joined NavVis at 25 people and left at 200, so I’ve watched hiring at that pace from the inside.</li><li>At e-bot7 I built a team, an onboarding process and a partner portal to run the programme through.</li></ul>
+<div class="chips"><span class="chip">Hiring plans</span><span class="chip">Interview loops</span><span class="chip">Onboarding</span></div></details>
+</div></details></div></div>
+<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4zM8 9h8M8 12h5"/></svg></div><div>
+<p class="et">Marketing support</p><p class="es">Customer wins turned into stories people read.</p>
+<details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
+<div><p class="lab">What you need</p><p>Case studies and social posts that turn findings at customers into proof for the next buyer.</p></div><div><p class="lab">What I’ve done</p><p>In my partner and GTM programmes I built case studies, ran events, and wrote and published comms. I’m not a marketing specialist, but it was always part of the job, and I know how insurance and fintech buyers judge a young vendor.</p></div><div><p class="lab">How I’d do it here</p><p>Turn customer findings into short stories like the Town and 0x ones, and keep a steady LinkedIn rhythm for Soroush and the company.</p></div>
+<details class="proof"><summary>Proof from my CV</summary><ul><li>Three months into NavVis I was sent to a pitch competition and won.</li><li>Dassault Systèmes flew me to Shanghai to present NavVis to Asian delegations at their flagship event, in front of hundreds of people.</li></ul>
+<div class="chips"><span class="chip">Case studies</span><span class="chip">Events</span><span class="chip">Pitching</span></div></details>
+</div></details></div></div>
+<div class="entry"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2M6 18l2-2m8-8 2-2M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg></div><div>
+<p class="et">AI-native operations</p><p class="es">A small team that runs like a bigger one.</p>
+<details class="fit" name="fit"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6,9 12,15 18,9"/></svg></summary><div class="layer">
+<div><p class="lab">What you need</p><p>Operations built around AI, so the team spends its time on the product and customers.</p></div><div><p class="lab">What I’ve done</p><p>I build and run my own AI agent systems every day, and I help my team at work get set up with AI. I learn fast, and I’m happy to share more about the projects I’ve built.</p></div><div><p class="lab">How I’d do it here</p><p>In the first 60 days, automate two of the most repetitive jobs, such as first drafts of security questionnaires and chasing receipts, then pick the next two.</p></div>
+<details class="proof"><summary>Proof from my CV</summary><ul><li>This page and my interactive CV, including its Ask Simon chat, were built with Claude.</li><li>I run my own AI agent system every day, holding my memory, voice and context, and plugged into the tools I work in.</li></ul>
+<div class="chips"><span class="chip">AI and automation</span><span class="chip">Agent workflows</span><span class="chip">Technical fluency</span></div></details>
+</div></details></div></div></div>
 
-    <div class="tiles">
+<div class="card pad" id="featured"><h2>Featured</h2><p class="sub">Beyond the job description</p>
+<div class="feat"><p class="tag">Highlight</p><h3>One more thing I’d bring</h3><p>My startup years put me on every side of GTM. I’ve sold directly and co-sold, in the US and China and alongside the former head of sales at Microsoft Germany. I built a partner programme that had to scale across the UK, France, Germany and Spain, made the programmes and marketing materials, ran the events and won pitch awards along the way. When Harmony opens a new market or channel, I’ve done that groundwork before.</p></div></div>
 
-      <details class="tile" name="fit">
-        <summary>
-          <span class="tile-num">01</span>
-          <span><span class="tile-title" style="display:block">Finance and admin</span><span class="tile-line">Books, reporting and contracts that run without the founders.</span></span>
-          <svg class="tile-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><polyline points="6,9 12,15 18,9"/></svg>
-        </summary>
-        <div class="tile-body">
-          <div><p class="label">What you need</p><p>Monthly financial reporting, invoicing and vendor contracts handled at the level of detail investors and auditors expect, so the founders only see the decisions.</p></div>
-          <div><p class="label">What I’ve done</p><p>That level of detail is what I had to deliver as an investor in every due diligence across 10+ deals: financials, models and board reporting, checked line by line. I know what a founder and an investor need from a monthly update, and what gets missed.</p></div>
-          <div><p class="label">How I’d do it here</p><p>Close the month with your bookkeeper by the 5th business day, send the founders one page on cash, burn, runway and billings, keep every vendor contract in one register with its renewal date, and draft the investor update for Soroush to edit.</p></div>
-        </div>
-      </details>
-
-      <details class="tile" name="fit">
-        <summary>
-          <span class="tile-num">02</span>
-          <span><span class="tile-title" style="display:block">People, payroll and equity</span><span class="tile-line">Payroll, onboarding, rituals and option grants, done carefully.</span></span>
-          <svg class="tile-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><polyline points="6,9 12,15 18,9"/></svg>
-        </summary>
-        <div class="tile-body">
-          <div><p class="label">What you need</p><p>Payroll, people ops, team rituals and the ESOP run accurately and discreetly for a remote team.</p></div>
-          <div><p class="label">What I’ve done</p><p>Option pools, cap tables and term sheets were part of every one of my investments. At e-bot7 I started building my own team, three of us before the acquisition, so I know the back office that comes with owning a P&amp;L.</p></div>
-          <div><p class="label">How I’d do it here</p><p>Check every contract, payroll record and option grant in month one, run payroll through a provider rather than by hand, write down how the team meets and plans, and run the next grant round end to end, including walking each person through their equity.</p></div>
-        </div>
-      </details>
-
-      <details class="tile" name="fit">
-        <summary>
-          <span class="tile-num">03</span>
-          <span><span class="tile-title" style="display:block">SOC 2</span><span class="tile-line">From “we should” to an auditor’s report.</span></span>
-          <svg class="tile-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><polyline points="6,9 12,15 18,9"/></svg>
-        </summary>
-        <div class="tile-body">
-          <div><p class="label">What you need</p><p>Someone to lead SOC 2, at a company whose customers expect its own security to be beyond reproach.</p></div>
-          <div><p class="label">What I’ve done</p><p>I haven’t run a SOC 2 audit. I have a bias for structure and disciplined execution, and I think myself into new topics fast, lately with the help of AI. SOC 2 rewards exactly that: clear owners, deadlines and evidence.</p></div>
-          <div><p class="label">How I’d do it here</p><p>Find out which deal is waiting on the report, pick a compliance platform and auditor, give every gap an owner (with Alex owning the technical controls), and get to a Type 1 report with the Type 2 period running.</p></div>
-        </div>
-      </details>
-
-      <details class="tile" name="fit">
-        <summary>
-          <span class="tile-num">04</span>
-          <span><span class="tile-title" style="display:block">GTM ops with Soroush</span><span class="tile-line">Contracts and security reviews that never slow a deal.</span></span>
-          <svg class="tile-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><polyline points="6,9 12,15 18,9"/></svg>
-        </summary>
-        <div class="tile-body">
-          <div><p class="label">What you need</p><p>Customer contracts, security due diligence and invoicing that keep pace with Soroush’s deals, plus ideas on how to scale GTM from here.</p></div>
-          <div><p class="label">What I’ve done</p><p>At e-bot7 I built the partner programme from scratch: 30+ partners across Europe and about 20% of revenue within 18 months, including the agreements behind it. Across e-bot7 and NavVis I ran co-sell motions with partners, worked alongside strong sales leaders, and helped build and run expansion plans for new products and regions.</p></div>
-          <div><p class="label">How I’d do it here</p><p>One standard contract pack, a security questionnaire answer bank so most questionnaires go back inside a week, every redline tracked, and a clean path from quote to invoice to cash.</p></div>
-        </div>
-      </details>
-
-      <details class="tile" name="fit">
-        <summary>
-          <span class="tile-num">05</span>
-          <span><span class="tile-title" style="display:block">Hiring</span><span class="tile-line">A hiring plan the runway can afford, then the searches.</span></span>
-          <svg class="tile-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><polyline points="6,9 12,15 18,9"/></svg>
-        </summary>
-        <div class="tile-body">
-          <div><p class="label">What you need</p><p>A hiring roadmap with the numbers behind it, plus sourcing, interview loops and offers.</p></div>
-          <div><p class="label">What I’ve done</p><p>At both my startup roles I was part of hiring, and at e-bot7 I hired for my own team. As an investor, judging founders and teams was at the heart of every decision, and modelling what a plan does to runway was daily work.</p></div>
-          <div><p class="label">How I’d do it here</p><p>Turn the hiring wish list into a costed, sequenced plan that shows what each hire does to runway, then run each search with the hiring manager across Australian and US time zones.</p></div>
-        </div>
-      </details>
-
-      <details class="tile" name="fit">
-        <summary>
-          <span class="tile-num">06</span>
-          <span><span class="tile-title" style="display:block">Marketing support</span><span class="tile-line">Customer wins turned into stories people read.</span></span>
-          <svg class="tile-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><polyline points="6,9 12,15 18,9"/></svg>
-        </summary>
-        <div class="tile-body">
-          <div><p class="label">What you need</p><p>Case studies and social posts that turn findings at customers into proof for the next buyer.</p></div>
-          <div><p class="label">What I’ve done</p><p>In my partner and GTM programmes I built case studies, ran events, and wrote and published comms. I’m not a marketing specialist, but it was always part of the job, and I know how insurance and fintech buyers judge a young vendor.</p></div>
-          <div><p class="label">How I’d do it here</p><p>Turn customer findings into short stories like the Town and 0x ones, and keep a steady LinkedIn rhythm for Soroush and the company.</p></div>
-        </div>
-      </details>
-
-      <details class="tile" name="fit">
-        <summary>
-          <span class="tile-num">07</span>
-          <span><span class="tile-title" style="display:block">AI-native operations</span><span class="tile-line">A small team that runs like a bigger one.</span></span>
-          <svg class="tile-toggle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><polyline points="6,9 12,15 18,9"/></svg>
-        </summary>
-        <div class="tile-body">
-          <div><p class="label">What you need</p><p>Operations built around AI, so the team spends its time on the product and customers.</p></div>
-          <div><p class="label">What I’ve done</p><p>I build and run my own AI agent systems every day, and I help my team at work get set up with AI. I learn fast, and I’m happy to share more about the projects I’ve built.</p></div>
-          <div><p class="label">How I’d do it here</p><p>In the first 60 days, automate two of the most repetitive jobs, such as first drafts of security questionnaires and chasing receipts, then pick the next two.</p></div>
-        </div>
-      </details>
-
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="band-heading">
-    <h2 class="section-heading serif" id="band-heading">One more thing I’d bring</h2>
-    <p>My startup years put me on every side of GTM. I’ve sold directly and co-sold, in the US and China and alongside the former head of sales at Microsoft Germany. I built a partner programme that had to scale across the UK, France, Germany and Spain, made the programmes and marketing materials, ran the events and won pitch awards along the way. When Harmony opens a new market or channel, I’ve done that groundwork before.</p>
-  </section>
-
-  <section aria-labelledby="new-heading">
-    <h2 class="section-heading serif" id="new-heading">Where I’m new</h2>
-    <p class="new-body" style="margin-top:1.5rem">I haven’t run payroll, a month-end close or a SOC 2 audit myself. All three are well-trodden processes with good providers and platforms; the hard part is follow-through, getting the right people to deliver on time with evidence. That’s what my time at two fast-scaling startups taught me. Here is how I’d spend the first 90 days.</p>
-
-    <div class="phases">
-      <div class="phase">
-        <p class="eyebrow phase-when">Days 1 to 30</p>
-        <h3 class="phase-name serif">Learn and stabilise</h3>
-        <p>Get access to the bank, books, payroll and contracts. List every recurring deadline. Close the first month with the bookkeeper. Find out where SOC 2 stands and which deal needs it.</p>
-      </div>
-      <div class="phase">
-        <p class="eyebrow phase-when">Days 31 to 60</p>
-        <h3 class="phase-name serif">Build</h3>
-        <p>A one-page monthly pack for the founders and a 13-week cash view. One contract pack and a security questionnaire answer bank. SOC 2 platform and auditor chosen, every gap with an owner. A costed hiring plan.</p>
-      </div>
-      <div class="phase">
-        <p class="eyebrow phase-when">Days 61 to 90</p>
-        <h3 class="phase-name serif">Run</h3>
-        <p>SOC 2 Type 1 booked or done, with the Type 2 period running. The next option grant round run end to end. Every new deal through the contract pack. Two workflows automated.</p>
-      </div>
-    </div>
-
-    <p class="by-90"><strong>By day 90,</strong> the back office runs on a monthly rhythm without the founders, and Soroush spends his time on customers.</p>
-    <p class="closing">I’d adjust all of this once I know what’s already in place, which is one of my first questions for you.</p>
-  </section>
-
-  <footer>
-    <p class="footer-line">Built in an evening with Claude, as a small example of how I’d work.</p>
-    <p class="contact-row">
-      <span class="who">Simon Huber</span><span class="sep">·</span><a href="mailto:shuber.hq@gmail.com?subject=Harmony%20Intelligence">shuber.hq@gmail.com</a><span class="sep">·</span><a href="https://www.linkedin.com/in/simon-huber-1a893a77/" target="_blank" rel="noopener">LinkedIn</a>
-    </p>
-  </footer>
-
-</div>
+<div class="card pad" id="plan"><h2>Where I’m new</h2><p class="clamp" data-c style="margin-bottom:.1rem">I haven’t run payroll, a month-end close or a SOC 2 audit myself. All three are well-trodden processes with good providers and platforms; the hard part is follow-through, getting the right people to deliver on time with evidence. That’s what my time at two fast-scaling startups taught me. Here is how I’d spend the first 90 days.</p><button class="more" type="button">…see more</button>
+<h2 style="font-size:1.05rem;margin:1.4rem 0 .2rem">First 90 days</h2><div class="plan"><div class="segs"><button type="button" class="seg on" data-i="0"><b>Learn and stabilise</b><span>Days 1 to 30</span></button><button type="button" class="seg" data-i="1"><b>Build</b><span>Days 31 to 60</span></button><button type="button" class="seg" data-i="2"><b>Run</b><span>Days 61 to 90</span></button></div><div class="track"><article class="pcard"><p class="pk">Phase 1 of 3 · Days 1 to 30</p><h3>Learn and stabilise</h3><ul><li>Get access to the bank, books, payroll and contracts.</li><li>List every recurring deadline.</li><li>Close the first month with the bookkeeper.</li><li>Find out where SOC 2 stands and which deal needs it.</li></ul></article><article class="pcard"><p class="pk">Phase 2 of 3 · Days 31 to 60</p><h3>Build</h3><ul><li>A one-page monthly pack for the founders and a 13-week cash view.</li><li>One contract pack and a security questionnaire answer bank.</li><li>SOC 2 platform and auditor chosen, every gap with an owner.</li><li>A costed hiring plan.</li></ul></article><article class="pcard"><p class="pk">Phase 3 of 3 · Days 61 to 90</p><h3>Run</h3><ul><li>SOC 2 Type 1 booked or done, with the Type 2 period running.</li><li>The next option grant round run end to end.</li><li>Every new deal through the contract pack.</li><li>Two workflows automated.</li></ul></article></div>
+<div class="pnav"><button type="button" class="arr prev" aria-label="Previous phase">&#8592;</button><span class="cnt">1 / 3</span><button type="button" class="arr next" aria-label="Next phase">&#8594;</button></div></div>
+<p class="by90"><b>By day 90,</b> the back office runs on a monthly rhythm without the founders, and Soroush spends his time on customers.</p><p class="closing">I’d adjust all of this once I know what’s already in place, which is one of my first questions for you.</p></div>
+</main>
+<aside>
+<div class="card ci" id="contact"><h3>Contact info</h3><span>Email</span><a href="mailto:shuber.hq@gmail.com?subject=Harmony%20Intelligence">shuber.hq@gmail.com</a><span>LinkedIn</span><a href="https://www.linkedin.com/in/simon-huber-1a893a77/" target="_blank" rel="noopener">View profile</a></div>
+<div class="card"><h3>Career at a glance</h3><ul class="tl">
+<li><b>Investment Principal</b>Firemark Ventures (IAG)<br><span>2023 to present · Sydney</span></li>
+<li><b>Head of Partnerships</b>e-bot7, acquired by LivePerson<br><span>2020 to 2022 · Munich</span></li>
+<li><b>Strategic Partner Manager</b>NavVis<br><span>2019 to 2020 · Munich</span></li>
+<li><b>Strategic Business Development</b>NavVis<br><span>2016 to 2018 · 25 to nearly 200 people</span></li>
+<li><b>Venture Capital Analyst</b>Senovo<br><span>2015 to 2016 · Munich</span></li>
+<li><b>MSc Business Administration</b>LMU Munich<br><span>2015 to 2017</span></li>
+<li><b>BSc Business Administration</b>University of Augsburg<br><span>2010 to 2014 · Erasmus at Heriot-Watt, Edinburgh</span></li></ul></div>
+<div class="card"><h3>Skills</h3><div class="sk"><span class="chip">Strategic partnerships</span><span class="chip">Co-sell and GTM strategy</span><span class="chip">Financial analysis and due diligence</span><span class="chip">Executive stakeholder management</span><span class="chip">Venture capital and fundraising</span><span class="chip">Business strategy and GTM design</span><span class="chip">AI and workflow automation</span><span class="chip">Team-building and leadership</span></div></div>
+</aside></div>
+<p class="foot">Built in an evening with Claude, as a small example of how I’d work.</p>
 <script>
-  // Tiles are <details name="fit">: one open at a time, no JS needed.
-  // Open them all for printing so the PDF carries every line.
-  window.addEventListener('beforeprint', () => document.querySelectorAll('.tile').forEach(t => { t.removeAttribute('name'); t.open = true; }));
-</script>
-</body>
-</html>
+document.querySelectorAll('[data-c]').forEach(p => {
+  const b = p.nextElementSibling;
+  if (p.scrollHeight <= p.clientHeight + 2) { b.remove(); return; }
+  b.addEventListener('click', () => { const x = p.classList.toggle('x'); b.textContent = x ? 'see less' : '…see more'; });
+});
+window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(t => { t.removeAttribute('name'); t.open = true; }));
+const tr=document.querySelector('.track');if(tr){const cs=[...tr.children],sg=[...document.querySelectorAll('.seg')],pv=document.querySelector('.prev'),nx=document.querySelector('.next'),ct=document.querySelector('.cnt');let cur=0;
+const show=i=>{cur=Math.max(0,Math.min(2,i));cs.forEach((c,k)=>c.classList.toggle('on',k===cur));sg.forEach((g,k)=>{g.classList.toggle('on',k===cur);g.classList.toggle('done',k<cur)});pv.disabled=cur===0;nx.disabled=cur===2;ct.textContent=(cur+1)+' / 3'};
+const go=i=>{show(i);tr.scrollTo({left:cs[cur].offsetLeft-tr.offsetLeft,behavior:'smooth'})};
+pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);sg.forEach((g,k)=>g.onclick=()=>go(k));cs.forEach((c,k)=>c.onclick=()=>go(k));
+let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const x=tr.scrollLeft;let b=0;cs.forEach((c,k)=>{if(Math.abs(c.offsetLeft-tr.offsetLeft-x)<Math.abs(cs[b].offsetLeft-tr.offsetLeft-x))b=k});if(b!==cur)show(b)},80)});show(0)}
+</script></body></html>
